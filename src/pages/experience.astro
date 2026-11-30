@@ -1,91 +1,126 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import exteriorPropertyImg from '../assets/gallery/exterior_property.jpg';
+import { Image, getImage } from 'astro:assets';
+import aerialImg from '../assets/property/aerial-fall.jpg';
+import frontImg from '../assets/property/front-elevation.jpg';
+import entranceImg from '../assets/property/entrance-porte-cochere.jpg';
+import lobbyImg from '../assets/property/lobby-fireplace.jpg';
+import breakfastImg from '../assets/property/breakfast-room.jpg';
+import kingImg from '../assets/property/king-room.jpg';
+import queenImg from '../assets/property/queen-room.jpg';
+import bathroomImg from '../assets/property/bathroom.jpg';
+import corridorImg from '../assets/property/corridor.jpg';
 import checkInImg from '../assets/gallery/check_in_area_lobby.jpg';
-import relaxAreaImg from '../assets/gallery/relax_area_lobby.jpg';
-import breakfastAreaImg from '../assets/gallery/breakfast_area.jpg';
-import kingBedImg from '../assets/gallery/king_bed.jpg';
-import twoQueenImg from '../assets/gallery/2_queen_room.jpg';
 import deskAreaImg from '../assets/gallery/room_desk_working_area.jpg';
-import tvCouchImg from '../assets/gallery/room_tv_desk_couch_.jpg';
 import suiteCommonImg from '../assets/gallery/suite_common_area.jpg';
-import bathroomImg from '../assets/gallery/bathroom.jpg';
 import foodImg from '../assets/amenities/food.jpg';
-import exteriorImg from '../assets/amenities/exterior.jpg';
 
-const gallerySlides = [
+// layout: 'feature' = 2x2 tile, 'wide' = 2x1, 'tall' = 1x2, default = 1x1.
+// Order matters: the grid is packed with `grid-auto-flow: dense` in this sequence.
+const galleryItems = [
 	{
-		id: 'exterior',
+		id: 'aerial',
+		title: 'From Above',
+		image: aerialImg,
+		layout: 'feature',
+		alt: 'Aerial view of Saco Bay Hotel surrounded by fall foliage in Saco, Maine',
+		caption: 'The whole property in peak fall color, with plenty of free parking and quick access to I-95.'
+	},
+	{
+		id: 'front',
 		title: 'Out Front',
-		image: exteriorPropertyImg,
-		alt: 'Exterior view of Saco Bay Hotel in Saco Maine',
-		caption: 'A look at the property from outside, with easy parking and a simple setup for coming and going.'
+		image: frontImg,
+		layout: 'wide',
+		alt: 'Front of Saco Bay Hotel with American and Canadian flags on a clear day',
+		caption: 'The building from the front lot. Pull up, park, and you are a few steps from the door.'
 	},
 	{
-		id: 'check-in',
-		title: 'Lobby Check-In',
-		image: checkInImg,
-		alt: 'Check-in area and lobby at Saco Bay Hotel',
-		caption: 'The front desk and main lobby area, where your stay starts without much fuss.'
+		id: 'entrance',
+		title: 'Arrival',
+		image: entranceImg,
+		alt: 'Covered drop-off entrance at Saco Bay Hotel',
+		caption: 'A covered drop-off at the front door, handy when you are unloading bags or the weather turns.'
 	},
 	{
-		id: 'lobby-seating',
-		title: 'Lobby Seating',
-		image: relaxAreaImg,
-		alt: 'Lobby seating area at Saco Bay Hotel',
-		caption: 'A quiet corner in the lobby to sit for a bit, meet up with family, or plan the rest of the day.'
+		id: 'lobby',
+		title: 'Fireplace Lounge',
+		image: lobbyImg,
+		alt: 'Lobby lounge with a fireplace and teal armchairs at Saco Bay Hotel',
+		caption: 'A spot by the fireplace to sit for a bit, meet up with family, or plan the rest of the day.'
 	},
 	{
 		id: 'breakfast',
-		title: 'Breakfast Area',
-		image: breakfastAreaImg,
-		alt: 'Breakfast area at Saco Bay Hotel',
-		caption: 'The breakfast room where guests can grab something easy before heading out toward the beach or the road.'
+		title: 'Breakfast Room',
+		image: breakfastImg,
+		layout: 'wide',
+		alt: 'Bright breakfast room with round tables at Saco Bay Hotel',
+		caption: 'Hot breakfast is served here every morning before you head out toward the beach or the road.'
 	},
 	{
-		id: 'king-room',
-		title: 'King Room',
-		image: kingBedImg,
-		alt: 'King bed guest room at Saco Bay Hotel',
+		id: 'king',
+		title: 'Deluxe King',
+		image: kingImg,
+		layout: 'feature',
+		alt: 'Deluxe King guest room with a sunlit window at Saco Bay Hotel',
 		caption: 'A king room with a clean setup and enough space to settle in after a day around Saco or Old Orchard.'
 	},
 	{
-		id: 'two-queen',
-		title: 'Two Queen Room',
-		image: twoQueenImg,
-		alt: 'Two queen room at Saco Bay Hotel',
-		caption: 'A two-queen room that works well for families, friends, or anyone needing a little more sleeping space.'
-	},
-	{
-		id: 'desk-area',
-		title: 'Desk And Work Area',
-		image: deskAreaImg,
-		alt: 'Guest room desk and work area at Saco Bay Hotel',
-		caption: 'A room setup with a desk and workspace if you need to answer email before heading back out.'
-	},
-	{
-		id: 'tv-couch',
-		title: 'Room Lounge Area',
-		image: tvCouchImg,
-		alt: 'Guest room with television, desk, and couch at Saco Bay Hotel',
-		caption: 'Extra room to sit back, watch a show, or just take a break once you are in for the night.'
-	},
-	{
-		id: 'suite-common',
-		title: 'Suite Living Space',
-		image: suiteCommonImg,
-		alt: 'Suite common area at Saco Bay Hotel',
-		caption: 'The suite living area, with more elbow room if you want something beyond a standard room.'
+		id: 'queen',
+		title: 'Two Queens',
+		image: queenImg,
+		alt: 'Guest room with two queen beds at Saco Bay Hotel',
+		caption: 'Two queen beds for families, friends, or anyone who needs a little more sleeping space.'
 	},
 	{
 		id: 'bathroom',
 		title: 'Guest Bathroom',
 		image: bathroomImg,
-		alt: 'Guest bathroom at Saco Bay Hotel',
-		caption: 'One of the guest bathrooms, set up clean and simple with the basics close at hand.'
+		alt: 'Guest bathroom with a navy vanity and fresh towels at Saco Bay Hotel',
+		caption: 'A full vanity, plenty of counter space, and fresh towels.'
+	},
+	{
+		id: 'corridor',
+		title: 'Hallways',
+		image: corridorImg,
+		layout: 'tall',
+		alt: 'Carpeted guest room hallway at Saco Bay Hotel',
+		caption: 'Quiet, carpeted hallways leading to the guest rooms.'
+	},
+	{
+		id: 'check-in',
+		title: 'Front Desk',
+		image: checkInImg,
+		alt: 'Check-in area and lobby at Saco Bay Hotel',
+		caption: 'The front desk and main lobby, where your stay starts without much fuss.'
+	},
+	{
+		id: 'suite',
+		title: 'Suite Living Space',
+		image: suiteCommonImg,
+		layout: 'feature',
+		alt: 'Suite living area at Saco Bay Hotel',
+		caption: 'The suite living area, with more elbow room if you want something beyond a standard room.'
+	},
+	{
+		id: 'desk',
+		title: 'Work Desk',
+		image: deskAreaImg,
+		alt: 'Guest room desk and work area at Saco Bay Hotel',
+		caption: 'A desk and workspace if you need to answer email before heading back out.'
 	}
 ];
+
+const gallery = await Promise.all(
+	galleryItems.map(async (item) => {
+		const full = await getImage({ src: item.image, format: 'webp', width: Math.min(1600, item.image.width), quality: 82 });
+		const big = item.layout === 'feature' || item.layout === 'wide';
+		return {
+			...item,
+			full,
+			sizes: big ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw'
+		};
+	})
+);
 
 const amenityGroups = [
 	{
@@ -109,8 +144,8 @@ const amenityGroups = [
 	{
 		title: 'Around the Area',
 		description: 'You are close to more than just Old Orchard. Saco, Biddeford, Camp Ellis, and the beaches all give you plenty to do without a long drive.',
-		image: exteriorImg,
-		imageAlt: 'Saco Bay Hotel exterior in Saco, Maine',
+		image: aerialImg,
+		imageAlt: 'Aerial view of Saco Bay Hotel in fall, just off I-95 in Saco, Maine',
 		items: [
 			'Old Orchard Beach pier, boardwalk, and Palace Playland · 3 mi, 7 min',
 			"Funtown Splashtown USA · Maine's largest amusement and water park · 1.5 mi, 5 min",
@@ -218,197 +253,138 @@ const faqs = [
 			<div class="gallery-intro section-heading section-heading-light">
 				<span class="eyebrow">Part 1</span>
 				<h2>Gallery</h2>
-				<p>A look around our hotel, from the lobby to the guest rooms.</p>
-			</div>
-		</div>
-
-		<div class="container">
-			<div class="gallery-carousel-shell gallery-carousel-desktop">
-				<button class="gallery-nav prev" type="button" aria-label="Previous gallery photo">‹</button>
-				<div class="gallery-carousel-viewport">
-					<div class="gallery-carousel-track">
-						{
-							gallerySlides.map((slide) => (
-								<article class="gallery-slide" data-gallery={slide.id}>
-									<div class="gallery-slide-image">
-										<Image src={slide.image} alt={slide.alt} loading="lazy" width={1200} height={800} />
-									</div>
-									<div class="gallery-slide-caption">
-										<div>
-											<span class="eyebrow">{slide.title}</span>
-											<p>{slide.caption}</p>
-										</div>
-									</div>
-								</article>
-							))
-						}
-					</div>
-				</div>
-				<button class="gallery-nav next" type="button" aria-label="Next gallery photo">›</button>
-			</div>
-			<div class="gallery-carousel-dots" aria-label="Gallery pagination">
-				{
-					gallerySlides.map((slide, index) => (
-						<button
-							type="button"
-							class={`gallery-dot${index === 0 ? ' is-active' : ''}`}
-							data-index={index}
-							aria-label={`Go to ${slide.title}`}
-						></button>
-					))
-				}
+				<p>A look around our hotel, from the grounds and lobby to the guest rooms. Tap any photo to see it larger.</p>
 			</div>
 
-			<div class="gallery-mobile-shell">
-				<button class="gallery-mobile-nav prev" type="button" aria-label="Previous gallery photo">‹</button>
-				<div class="gallery-mobile-viewport">
-					<div class="gallery-mobile-stack">
-						{
-							gallerySlides.map((slide, index) => (
-								<article class={`gallery-mobile-card${index === 0 ? ' is-active' : ''}`}>
-									<div class="gallery-mobile-image">
-										<Image src={slide.image} alt={slide.alt} loading="lazy" width={1200} height={800} />
-									</div>
-									<div class="gallery-mobile-content">
-										<span class="eyebrow">{slide.title}</span>
-										<p>{slide.caption}</p>
-									</div>
-								</article>
-							))
-						}
-					</div>
-				</div>
-				<button class="gallery-mobile-nav next" type="button" aria-label="Next gallery photo">›</button>
-			</div>
-			<div class="gallery-mobile-dots" aria-label="Mobile gallery pagination">
+			<ul class="gallery-mosaic" role="list">
 				{
-					gallerySlides.map((slide, index) => (
-						<button
-							type="button"
-							class={`gallery-mobile-dot${index === 0 ? ' is-active' : ''}`}
-							data-index={index}
-							aria-label={`Go to ${slide.title}`}
-						></button>
+					gallery.map((item, index) => (
+						<li class={`mosaic-item${item.layout ? ` is-${item.layout}` : ''}`}>
+							<button
+								type="button"
+								class="mosaic-tile"
+								data-index={index}
+								data-full={item.full.src}
+								data-width={item.full.attributes.width}
+								data-height={item.full.attributes.height}
+								data-alt={item.alt}
+								data-title={item.title}
+								data-caption={item.caption}
+								aria-label={`View larger: ${item.title}`}
+							>
+								<Image
+									src={item.image}
+									alt={item.alt}
+									loading={index < 2 ? 'eager' : 'lazy'}
+									widths={[480, 800, 1200]}
+									sizes={item.sizes}
+								/>
+								<span class="mosaic-label">{item.title}</span>
+							</button>
+						</li>
 					))
 				}
-			</div>
+			</ul>
 		</div>
+
+		<dialog class="gallery-lightbox" aria-label="Photo viewer">
+			<div class="lightbox-frame">
+				<button type="button" class="lightbox-close" aria-label="Close photo viewer">&times;</button>
+				<button type="button" class="lightbox-nav prev" aria-label="Previous photo">‹</button>
+				<figure class="lightbox-figure">
+					<img class="lightbox-image" src="" alt="" decoding="async" />
+					<figcaption class="lightbox-caption">
+						<div>
+							<span class="eyebrow lightbox-title"></span>
+							<p class="lightbox-text"></p>
+						</div>
+						<span class="lightbox-counter"></span>
+					</figcaption>
+				</figure>
+				<button type="button" class="lightbox-nav next" aria-label="Next photo">›</button>
+			</div>
+		</dialog>
 	</section>
 
 	<script>
-		const galleryTrack = document.querySelector('.gallery-carousel-track') as HTMLElement | null;
-		const galleryViewport = document.querySelector('.gallery-carousel-viewport') as HTMLElement | null;
-		const galleryDots = Array.from(document.querySelectorAll('.gallery-dot')) as HTMLButtonElement[];
-		const galleryPrevButton = document.querySelector('.gallery-nav.prev') as HTMLButtonElement | null;
-		const galleryNextButton = document.querySelector('.gallery-nav.next') as HTMLButtonElement | null;
-		const mobileGalleryViewport = document.querySelector('.gallery-mobile-viewport') as HTMLElement | null;
-		const mobileGalleryCards = Array.from(document.querySelectorAll('.gallery-mobile-card')) as HTMLElement[];
-		const mobileGalleryDots = Array.from(document.querySelectorAll('.gallery-mobile-dot')) as HTMLButtonElement[];
-		const mobileGalleryPrevButton = document.querySelector('.gallery-mobile-nav.prev') as HTMLButtonElement | null;
-		const mobileGalleryNextButton = document.querySelector('.gallery-mobile-nav.next') as HTMLButtonElement | null;
-		let activeGallery = 0;
-		let galleryTouchStartX = 0;
-		let galleryTouchStartY = 0;
+		const tiles = Array.from(document.querySelectorAll('.mosaic-tile')) as HTMLButtonElement[];
+		const lightbox = document.querySelector('.gallery-lightbox') as HTMLDialogElement | null;
+		const lightboxImage = lightbox?.querySelector('.lightbox-image') as HTMLImageElement | null;
+		const lightboxTitle = lightbox?.querySelector('.lightbox-title') as HTMLElement | null;
+		const lightboxText = lightbox?.querySelector('.lightbox-text') as HTMLElement | null;
+		const lightboxCounter = lightbox?.querySelector('.lightbox-counter') as HTMLElement | null;
+		let activeIndex = 0;
+		let touchStartX = 0;
+		let touchStartY = 0;
 
-		function renderGallerySlide(index: number) {
-			if (window.innerWidth <= 1024) {
-				if (mobileGalleryCards.length === 0) return;
+		function showPhoto(index: number) {
+			if (!lightboxImage || tiles.length === 0) return;
+			activeIndex = (index + tiles.length) % tiles.length;
+			const tile = tiles[activeIndex];
+			lightboxImage.src = tile.dataset.full ?? '';
+			lightboxImage.alt = tile.dataset.alt ?? '';
+			lightboxImage.width = Number(tile.dataset.width ?? 0);
+			lightboxImage.height = Number(tile.dataset.height ?? 0);
+			if (lightboxTitle) lightboxTitle.textContent = tile.dataset.title ?? '';
+			if (lightboxText) lightboxText.textContent = tile.dataset.caption ?? '';
+			if (lightboxCounter) lightboxCounter.textContent = `${activeIndex + 1} / ${tiles.length}`;
 
-				activeGallery = (index + mobileGalleryCards.length) % mobileGalleryCards.length;
-				mobileGalleryCards.forEach((card, cardIndex) => {
-					card.classList.remove('is-active', 'is-before', 'is-after');
-					if (cardIndex === activeGallery) {
-						card.classList.add('is-active');
-					} else if (cardIndex === (activeGallery - 1 + mobileGalleryCards.length) % mobileGalleryCards.length) {
-						card.classList.add('is-before');
-					} else {
-						card.classList.add('is-after');
-					}
-				});
-
-				mobileGalleryDots.forEach((dot, dotIndex) => {
-					dot.classList.toggle('is-active', dotIndex === activeGallery);
-				});
-
-				return;
-			}
-
-			if (!galleryTrack || !galleryViewport) return;
-
-			activeGallery = (index + galleryDots.length) % galleryDots.length;
-			const slideWidth = galleryViewport.clientWidth;
-			galleryTrack.style.transform = `translateX(-${activeGallery * slideWidth}px)`;
-
-			galleryDots.forEach((dot, dotIndex) => {
-				dot.classList.toggle('is-active', dotIndex === activeGallery);
+			// Warm the cache for the neighbours so arrowing through feels instant.
+			[activeIndex + 1, activeIndex - 1].forEach((i) => {
+				const neighbour = tiles[(i + tiles.length) % tiles.length];
+				if (neighbour?.dataset.full) new Image().src = neighbour.dataset.full;
 			});
 		}
 
-		galleryPrevButton?.addEventListener('click', () => {
-			renderGallerySlide(activeGallery - 1);
-		});
-
-		galleryNextButton?.addEventListener('click', () => {
-			renderGallerySlide(activeGallery + 1);
-		});
-
-		galleryDots.forEach((dot) => {
-			dot.addEventListener('click', () => {
-				renderGallerySlide(Number(dot.dataset.index ?? 0));
+		tiles.forEach((tile, index) => {
+			tile.addEventListener('click', () => {
+				if (!lightbox) return;
+				showPhoto(index);
+				lightbox.showModal();
 			});
 		});
 
-		mobileGalleryPrevButton?.addEventListener('click', () => {
-			renderGallerySlide(activeGallery - 1);
+		lightbox?.querySelector('.lightbox-close')?.addEventListener('click', () => lightbox.close());
+		lightbox?.querySelector('.lightbox-nav.prev')?.addEventListener('click', () => showPhoto(activeIndex - 1));
+		lightbox?.querySelector('.lightbox-nav.next')?.addEventListener('click', () => showPhoto(activeIndex + 1));
+
+		// Clicking the dimmed backdrop (the dialog itself, outside the frame) closes it.
+		lightbox?.addEventListener('click', (event) => {
+			if (event.target === lightbox) lightbox.close();
 		});
 
-		mobileGalleryNextButton?.addEventListener('click', () => {
-			renderGallerySlide(activeGallery + 1);
+		// Return focus to the tile that opened the viewer.
+		lightbox?.addEventListener('close', () => tiles[activeIndex]?.focus());
+
+		document.addEventListener('keydown', (event) => {
+			if (!lightbox?.open) return;
+			if (event.key === 'ArrowLeft') showPhoto(activeIndex - 1);
+			if (event.key === 'ArrowRight') showPhoto(activeIndex + 1);
 		});
 
-		mobileGalleryDots.forEach((dot) => {
-			dot.addEventListener('click', () => {
-				renderGallerySlide(Number(dot.dataset.index ?? 0));
-			});
-		});
-
-		mobileGalleryViewport?.addEventListener(
+		lightbox?.addEventListener(
 			'touchstart',
 			(event) => {
 				const touch = event.touches[0];
 				if (!touch) return;
-				galleryTouchStartX = touch.clientX;
-				galleryTouchStartY = touch.clientY;
+				touchStartX = touch.clientX;
+				touchStartY = touch.clientY;
 			},
 			{ passive: true }
 		);
 
-		mobileGalleryViewport?.addEventListener(
+		lightbox?.addEventListener(
 			'touchend',
 			(event) => {
 				const touch = event.changedTouches[0];
-				if (!touch || window.innerWidth > 1024) return;
-
-				const deltaX = touch.clientX - galleryTouchStartX;
-				const deltaY = touch.clientY - galleryTouchStartY;
-				const swipeThreshold = 40;
-
-				if (Math.abs(deltaX) <= swipeThreshold || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-
-				if (deltaX < 0) {
-					renderGallerySlide(activeGallery + 1);
-				} else {
-					renderGallerySlide(activeGallery - 1);
-				}
+				if (!touch) return;
+				const deltaX = touch.clientX - touchStartX;
+				const deltaY = touch.clientY - touchStartY;
+				if (Math.abs(deltaX) <= 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+				showPhoto(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
 			},
 			{ passive: true }
 		);
-
-		window.addEventListener('resize', () => {
-			renderGallerySlide(activeGallery);
-		});
-
-		renderGallerySlide(0);
 	</script>
 
 	<section class="experience-detail bg-coastal textured">
@@ -501,7 +477,7 @@ const faqs = [
 	}
 
 	.experience-gallery {
-		padding: 0 0 3rem;
+		padding: 0 0 5rem;
 		position: relative;
 	}
 
@@ -524,139 +500,260 @@ const faqs = [
 		color: #6A85A8;
 	}
 
-	.gallery-carousel-shell {
+	/* ---------- Mosaic grid ---------- */
+	.gallery-mosaic {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-auto-rows: clamp(150px, 17vw, 240px);
+		grid-auto-flow: dense;
+		gap: 0.75rem;
 		position: relative;
-		width: 100%;
-		height: 100%;
-		padding: 0 6rem;
+		z-index: 2;
 	}
 
-	.gallery-carousel-viewport {
+	.mosaic-item.is-feature {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+
+	.mosaic-item.is-wide {
+		grid-column: span 2;
+	}
+
+	.mosaic-item.is-tall {
+		grid-row: span 2;
+	}
+
+	.mosaic-tile {
+		position: relative;
+		display: block;
 		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		background: rgba(255, 255, 255, 0.04);
+		overflow: hidden;
+		cursor: zoom-in;
+		box-shadow: 0 18px 42px rgba(10, 20, 40, 0.22);
+	}
+
+	.mosaic-tile img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.mosaic-tile::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(20, 32, 56, 0) 55%, rgba(20, 32, 56, 0.72) 100%);
+		pointer-events: none;
+		transition: opacity 0.4s ease;
+	}
+
+	.mosaic-label {
+		position: absolute;
+		left: 1rem;
+		bottom: 0.85rem;
+		right: 1rem;
+		z-index: 1;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		text-align: left;
+		color: var(--white);
+		text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+	}
+
+	.mosaic-tile:hover img,
+	.mosaic-tile:focus-visible img {
+		transform: scale(1.045);
+	}
+
+	.mosaic-tile:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	/* ---------- Lightbox ---------- */
+	.gallery-lightbox {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: none;
+		background: transparent;
+		color: var(--white);
+	}
+
+	.gallery-lightbox::backdrop {
+		background: rgba(14, 22, 40, 0.94);
+	}
+
+	.gallery-lightbox[open] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		animation: lightbox-in 0.25s ease;
+	}
+
+	@keyframes lightbox-in {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+
+	:global(html:has(.gallery-lightbox[open])) {
 		overflow: hidden;
 	}
 
-	.gallery-carousel-track {
-		display: flex;
-		flex-wrap: nowrap;
-		width: 100%;
-		transition: transform 0.55s ease;
-		will-change: transform;
+	.lightbox-frame {
+		position: relative;
+		width: min(1200px, calc(100% - 9rem));
 	}
 
-	.gallery-slide {
-		flex: 0 0 100%;
-		min-width: 100%;
-		width: 100%;
-		display: flex;
-		flex-direction: column;
+	.lightbox-figure {
+		margin: 0;
 	}
 
-	.gallery-slide-image img {
+	.lightbox-image {
 		display: block;
 		width: 100%;
-		height: 100%;
-		min-height: 500px;
-		max-height: 620px;
-		object-fit: cover;
-		border: 1px solid rgba(255, 255, 255, 0.08);
-		box-shadow: 0 18px 42px rgba(30, 45, 75, 0.16);
+		height: auto;
+		max-height: 78vh;
+		object-fit: contain;
+		background: rgba(255, 255, 255, 0.03);
 	}
 
-	.gallery-slide-caption {
-		margin-top: 1.15rem;
-		padding: 1.1rem 0.25rem 0;
+	.lightbox-caption {
 		display: flex;
-		align-items: end;
+		align-items: flex-end;
 		justify-content: space-between;
 		gap: 2rem;
+		padding-top: 1.1rem;
 	}
 
-	.gallery-slide-caption .eyebrow,
-	.gallery-mobile-content .eyebrow {
+	.lightbox-caption .eyebrow {
 		color: #7A9DC4;
-		margin-bottom: 0.55rem;
+		margin-bottom: 0.45rem;
 	}
 
-	.gallery-slide-caption p,
-	.gallery-mobile-content p {
+	.lightbox-text {
 		font-size: 0.98rem;
 		line-height: 1.7;
-		color: #6A85A8;
-		max-width: 38rem;
+		color: #A9BCD6;
+		max-width: 40rem;
+		margin: 0;
 	}
 
-	.gallery-nav {
+	.lightbox-counter {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		letter-spacing: 0.14em;
+		color: #7A9DC4;
+		white-space: nowrap;
+	}
+
+	.lightbox-nav,
+	.lightbox-close {
 		position: absolute;
-		top: 250px;
-		transform: translateY(-50%);
-		width: 2.45rem;
-		height: 2.45rem;
-		border: 1px solid rgba(255, 255, 255, 0.28);
-		background: rgba(255, 255, 255, 0.08);
-		color: var(--white);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 1.2rem;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		background: rgba(255, 255, 255, 0.08);
+		color: var(--white);
+		font-size: 1.4rem;
 		line-height: 1;
 		cursor: pointer;
-		z-index: 3;
 		backdrop-filter: blur(10px);
+		z-index: 2;
 	}
 
-	.gallery-nav.prev {
-		left: 1rem;
+	.lightbox-nav:hover,
+	.lightbox-close:hover {
+		background: rgba(255, 255, 255, 0.18);
 	}
 
-	.gallery-nav.next {
-		right: 1rem;
+	.lightbox-nav {
+		top: 40%;
+		transform: translateY(-50%);
 	}
 
-	.gallery-carousel-dots {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.7rem;
-		margin-top: 0.75rem;
+	.lightbox-nav.prev {
+		left: -4rem;
 	}
 
-	.gallery-dot {
-		width: 0.72rem;
-		height: 0.72rem;
-		border-radius: 999px;
-		border: none;
-		background: rgba(255, 255, 255, 0.28);
-		cursor: pointer;
-		padding: 0;
+	.lightbox-nav.next {
+		right: -4rem;
 	}
 
-	.gallery-dot.is-active {
-		background: var(--white);
+	.lightbox-close {
+		top: -3.5rem;
+		right: 0;
+		font-size: 1.7rem;
 	}
 
-	.gallery-carousel-desktop {
-		display: block;
-	}
+	@media (max-width: 900px) {
+		.gallery-mosaic {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-rows: clamp(130px, 36vw, 230px);
+			gap: 0.5rem;
+		}
 
-	.gallery-mobile-stack {
-		display: none;
-	}
+		.mosaic-label {
+			left: 0.75rem;
+			bottom: 0.65rem;
+			font-size: 0.64rem;
+			letter-spacing: 0.12em;
+		}
 
-	.gallery-mobile-shell,
-	.gallery-mobile-dots {
-		display: none;
-	}
+		.lightbox-frame {
+			width: calc(100% - 2rem);
+		}
 
-	.gallery-mobile-image img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
+		.lightbox-image {
+			max-height: 60vh;
+		}
 
-	.gallery-mobile-content {
-		padding: 1rem 0.35rem 0;
+		.lightbox-nav {
+			top: auto;
+			bottom: -4rem;
+			transform: none;
+		}
+
+		.lightbox-nav.prev {
+			left: 0;
+		}
+
+		.lightbox-nav.next {
+			left: 3.5rem;
+			right: auto;
+		}
+
+		.lightbox-caption {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75rem;
+		}
+
+		.lightbox-counter {
+			position: absolute;
+			right: 0;
+			bottom: -3.2rem;
+		}
 	}
 
 	.section-heading {
@@ -881,146 +978,15 @@ const faqs = [
 		.amenity-group-header h3 {
 			font-size: 1.75rem;
 		}
-
-		.gallery-carousel-desktop,
-		.gallery-carousel-dots {
-			display: none;
-		}
-
-		.gallery-mobile-stack {
-			display: block;
-			position: relative;
-			width: 100%;
-		}
-
-		.gallery-mobile-shell {
-			display: block;
-			position: relative;
-			padding: 0 1.75rem;
-		}
-
-		.gallery-mobile-viewport {
-			overflow: hidden;
-			position: relative;
-			min-height: 560px;
-			touch-action: pan-y;
-		}
-
-		.gallery-mobile-dots {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 0.7rem;
-			margin-top: 1rem;
-		}
-
-		.gallery-mobile-dot {
-			width: 0.72rem;
-			height: 0.72rem;
-			border-radius: 999px;
-			border: none;
-			background: rgba(255, 255, 255, 0.28);
-			cursor: pointer;
-			padding: 0;
-		}
-
-		.gallery-mobile-dot.is-active {
-			background: var(--white);
-		}
-
-		.gallery-mobile-card {
-			position: absolute;
-			inset: 0;
-			opacity: 0;
-			transform: translateX(18px);
-			transition: opacity 0.35s ease, transform 0.4s ease;
-			pointer-events: none;
-		}
-
-		.gallery-mobile-card.is-active {
-			opacity: 1;
-			transform: translateX(0);
-			position: relative;
-			pointer-events: auto;
-			z-index: 2;
-		}
-
-		.gallery-mobile-card.is-before {
-			opacity: 0;
-			transform: translateX(-18px);
-			z-index: 1;
-		}
-
-		.gallery-mobile-card.is-after {
-			opacity: 0;
-			transform: translateX(18px);
-			z-index: 1;
-		}
-
-		.gallery-mobile-image img {
-			min-height: 330px;
-			max-height: 380px;
-			border: 1px solid rgba(255, 255, 255, 0.08);
-			box-shadow: 0 16px 36px rgba(30, 45, 75, 0.16);
-		}
-
-		.gallery-mobile-nav {
-			display: inline-flex;
-			position: absolute;
-			top: 165px;
-			align-items: center;
-			justify-content: center;
-			width: 2.5rem;
-			height: 2.5rem;
-			border: 1px solid rgba(255, 255, 255, 0.35);
-			background: rgba(30, 45, 75, 0.34);
-			color: var(--white);
-			font-size: 1.3rem;
-			line-height: 1;
-			padding: 0;
-			cursor: pointer;
-			z-index: 3;
-		}
-
-		.gallery-mobile-nav.prev {
-			left: 0;
-		}
-
-		.gallery-mobile-nav.next {
-			right: 0;
-		}
 	}
 
 	@media (max-width: 768px) {
 		.experience-hero h1 {
 			font-size: 3.4rem;
 		}
-
-		.gallery-mobile-viewport {
-			min-height: 500px;
-		}
-
-		.gallery-mobile-image img {
-			min-height: 300px;
-			max-height: 340px;
-		}
 	}
 
 	@media (max-width: 640px) {
-		.gallery-mobile-shell {
-			padding: 0 1.25rem;
-		}
-
-		.gallery-mobile-viewport {
-			min-height: 470px;
-		}
-
-		.gallery-mobile-nav {
-			top: 145px;
-			width: 2.2rem;
-			height: 2.2rem;
-		}
-
 		.faq-layout {
 			padding-top: 4rem;
 		}

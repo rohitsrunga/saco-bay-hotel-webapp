@@ -1,15 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
-import kingImg from '../assets/rooms/king.jpg';
-import queenImg from '../assets/rooms/queen.jpg';
+import kingImg from '../assets/property/king-room.jpg';
+import queenImg from '../assets/property/queen-room.jpg';
 import suiteImg from '../assets/rooms/suite.jpg';
-import exteriorImg from '../assets/amenities/exterior.jpg';
-import buildingImg from '../assets/location/building.jpg';
-import lobbyImg from '../assets/amenities/lobby.jpg';
-import heroImg from '../assets/main-hero-bg.jpg';
+import exteriorImg from '../assets/property/entrance-porte-cochere.jpg';
+import buildingImg from '../assets/property/aerial-fall.jpg';
+import lobbyImg from '../assets/property/lobby-fireplace.jpg';
+import heroImg from '../assets/property/front-elevation.jpg';
 
-const optimizedHero = await getImage({ src: heroImg, format: 'webp', width: 1920, quality: 75 });
+const optimizedHero = await getImage({ src: heroImg, format: 'webp', width: Math.min(1920, heroImg.width), quality: 78 });
 const optimizedLobby = await getImage({ src: lobbyImg, format: 'webp', width: 1200 });
 
 const offers = [
@@ -396,7 +396,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 			</div>
 			<div class="experience-block">
 				<div class="experience-visual">
-					<Image src={exteriorImg} alt="Saco Bay Hotel exterior building in Saco Maine" loading="lazy" width={900} height={600} />
+					<Image src={exteriorImg} alt="Covered front entrance at Saco Bay Hotel in Saco Maine" loading="lazy" width={900} height={600} />
 				</div>
 					<div class="experience-content">
 					<h2 class="experience-heading"><span class="serif-italic">Close to Everything</span></h2>
@@ -678,7 +678,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 			<div class="location-map-grid">
 				<div class="location-map-info">
 					<div class="location-hotel-visual">
-						<Image src={buildingImg} alt="Saco Bay Hotel exterior building in Saco Maine" loading="lazy" width={800} height={534} />
+						<Image src={buildingImg} alt="Aerial view of Saco Bay Hotel off I-95 in Saco Maine" loading="lazy" width={800} height={534} />
 					</div>
 					<div class="location-text-content">
 						<h2 class="location-heading">Where to Find Us</h2>

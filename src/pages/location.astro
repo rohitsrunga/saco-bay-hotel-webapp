@@ -1,9 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import buildingImg from '../assets/location/building.jpg';
-import exteriorImg from '../assets/amenities/exterior.jpg';
-import lobbyImg from '../assets/amenities/lobby.jpg';
+import buildingImg from '../assets/property/aerial-fall.jpg';
+import exteriorImg from '../assets/property/entrance-porte-cochere.jpg';
+import lobbyImg from '../assets/property/lobby-fireplace.jpg';
 
 const nearby = [
 	{ name: 'Old Orchard Beach Pier & Boardwalk', distance: '3 mi', time: '7 min', category: 'Beach' },
@@ -196,7 +196,7 @@ const categoryColors: Record<string, string> = {
 				<div class="property-img-main">
 					<Image
 						src={buildingImg}
-						alt="Saco Bay Hotel exterior at 352 North St, Saco Maine"
+						alt="Aerial view of Saco Bay Hotel at 352 North St, Saco Maine, in fall"
 						loading="lazy"
 						width={1200}
 						height={800}
@@ -205,14 +205,14 @@ const categoryColors: Record<string, string> = {
 				<div class="property-img-row">
 					<Image
 						src={exteriorImg}
-						alt="Saco Bay Hotel property exterior view"
+						alt="Covered front entrance at Saco Bay Hotel"
 						loading="lazy"
 						width={600}
 						height={400}
 					/>
 					<Image
 						src={lobbyImg}
-						alt="Saco Bay Hotel lobby and front entrance"
+						alt="Fireplace lounge in the Saco Bay Hotel lobby"
 						loading="lazy"
 						width={600}
 						height={400}

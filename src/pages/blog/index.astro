@@ -1,10 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import exteriorPropertyImg from '../../assets/gallery/exterior_property.jpg';
+import exteriorPropertyImg from '../../assets/property/front-elevation.jpg';
 import foodImg from '../../assets/amenities/food.jpg';
-import kingBedImg from '../../assets/gallery/king_bed.jpg';
-import lobbyImg from '../../assets/amenities/lobby.jpg';
+import kingBedImg from '../../assets/property/king-room.jpg';
+import lobbyImg from '../../assets/property/lobby-fireplace.jpg';
 import { posts } from '../../data/posts';
 
 const formatDate = (iso: string) => {
@@ -81,7 +81,7 @@ const formatDate = (iso: string) => {
 			<figure class="strip-photo strip-photo-tall">
 				<Image
 					src={lobbyImg}
-					alt="Lobby at Saco Bay Hotel"
+					alt="Fireplace lounge in the Saco Bay Hotel lobby"
 					loading="lazy"
 					width={800}
 					height={600}
