@@ -6,11 +6,24 @@ import trailImg from '../../assets/nature/eastern-trail.jpg';
 import marshImg from '../../assets/nature/scarborough-marsh.jpg';
 import biddefordImg from '../../assets/travel/biddeford-downtown.jpg';
 import oobBeachImg from '../../assets/oob/oob-beach-2.jpg';
+import lobbyImg from '../../assets/property/lobby-fireplace.jpg';
+
+// The slug still says "fall-winter" so existing links and search results keep working.
+const sacoMainStreet = { "@type": "Organization", "name": "Saco Main Street", "url": "https://sacomainstreet.org" };
+const place = (name: string, locality: string) => ({
+	"@type": "Place",
+	"name": name,
+	"address": { "@type": "PostalAddress", "addressLocality": locality, "addressRegion": "ME", "addressCountry": "US" }
+});
+const offline = {
+	"eventStatus": "https://schema.org/EventScheduled",
+	"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+};
 ---
 
 <BlogPost
-	title="Fall & Winter in Saco and Old Orchard Beach: 2026 Guide"
-	description="The parks have closed for the season, but the coast hasn't. Fall foliage at Ferry Beach, the Pumpkin Harvest Festival, Saco's Parade of Lights, and what's still open after Labor Day."
+	title="Winter in Saco and Old Orchard Beach: 2026–27 Guide"
+	description="Holiday events in Saco, Biddeford, Old Orchard Beach and Kennebunkport for December 2026, plus winter beach walks, birding, skating, skiing day trips and Maine Restaurant Week in March 2027."
 	date="2026-10-08"
 	category="Seasonal Guide"
 	slug="fall-winter-saco-old-orchard-beach"
@@ -20,125 +33,157 @@ import oobBeachImg from '../../assets/oob/oob-beach-2.jpg';
 		{
 			"@context": "https://schema.org",
 			"@type": "Event",
-			"name": "Saco Pumpkin Harvest Festival 2026",
-			"startDate": "2026-10-24T11:00:00-04:00",
-			"endDate": "2026-10-24T15:00:00-04:00",
-			"eventStatus": "https://schema.org/EventScheduled",
-			"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-			"location": { "@type": "Place", "name": "Dyer Library & C.K. Burns School", "address": { "@type": "PostalAddress", "addressLocality": "Saco", "addressRegion": "ME", "addressCountry": "US" } },
-			"description": "Saco Main Street's annual fall festival with a pumpkin patch, pie-eating contest, live music, pony rides, a carnival area, and dozens of local vendors.",
-			"organizer": { "@type": "Organization", "name": "Saco Main Street", "url": "https://sacomainstreet.org" }
+			"name": "Festival of Trees 2026",
+			"startDate": "2026-11-27",
+			"endDate": "2026-12-30",
+			...offline,
+			"location": place("Saco Museum", "Saco"),
+			"organizer": { "@type": "Organization", "name": "Dyer Library & Saco Museum", "url": "https://dyerlibrarysacomuseum.org" }
 		},
 		{
 			"@context": "https://schema.org",
 			"@type": "Event",
-			"name": "Main Street Market 2026",
-			"startDate": "2026-11-22T09:00:00-05:00",
-			"endDate": "2026-11-22T14:00:00-05:00",
-			"eventStatus": "https://schema.org/EventScheduled",
-			"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-			"location": { "@type": "Place", "name": "Thornton Academy", "address": { "@type": "PostalAddress", "addressLocality": "Saco", "addressRegion": "ME", "addressCountry": "US" } },
-			"description": "Holiday market with more than 60 local artisans and crafters, run by Saco Main Street.",
-			"organizer": { "@type": "Organization", "name": "Saco Main Street", "url": "https://sacomainstreet.org" }
+			"name": "Kennebunkport Christmas Prelude 2026",
+			"startDate": "2026-12-03",
+			"endDate": "2026-12-13",
+			...offline,
+			"location": place("Dock Square", "Kennebunkport")
 		},
 		{
 			"@context": "https://schema.org",
 			"@type": "Event",
 			"name": "Saco Tree Lighting 2026",
 			"startDate": "2026-12-04",
-			"eventStatus": "https://schema.org/EventScheduled",
-			"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-			"location": { "@type": "Place", "name": "Saco Transportation Center", "address": { "@type": "PostalAddress", "addressLocality": "Saco", "addressRegion": "ME", "addressCountry": "US" } },
-			"organizer": { "@type": "Organization", "name": "Saco Main Street", "url": "https://sacomainstreet.org" }
+			...offline,
+			"location": place("Saco Transportation Center", "Saco"),
+			"isAccessibleForFree": true,
+			"organizer": sacoMainStreet
+		},
+		{
+			"@context": "https://schema.org",
+			"@type": "Event",
+			"name": "Merry & Bright Night 2026",
+			"startDate": "2026-12-04T17:30:00-05:00",
+			"endDate": "2026-12-04T19:30:00-05:00",
+			...offline,
+			"location": place("City Square", "Biddeford"),
+			"organizer": { "@type": "Organization", "name": "Heart of Biddeford", "url": "https://heartofbiddeford.org" }
 		},
 		{
 			"@context": "https://schema.org",
 			"@type": "Event",
 			"name": "Saco Holiday Festival & Parade of Lights 2026",
 			"startDate": "2026-12-05",
-			"eventStatus": "https://schema.org/EventScheduled",
-			"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-			"location": { "@type": "Place", "name": "Main Street", "address": { "@type": "PostalAddress", "addressLocality": "Saco", "addressRegion": "ME", "addressCountry": "US" } },
-			"description": "Daytime holiday festival on Main Street in Saco, followed by the evening Parade of Lights with lit floats.",
+			...offline,
+			"location": place("Main Street", "Saco"),
+			"description": "Daytime holiday festival on Main Street in Saco, followed by the evening Parade of Lights.",
 			"isAccessibleForFree": true,
-			"organizer": { "@type": "Organization", "name": "Saco Main Street", "url": "https://sacomainstreet.org" }
+			"organizer": sacoMainStreet
+		},
+		{
+			"@context": "https://schema.org",
+			"@type": "Event",
+			"name": "Old Orchard Beach Celebration by the Sea Tree Lighting 2026",
+			"startDate": "2026-12-05",
+			...offline,
+			"location": place("Veterans Memorial Park", "Old Orchard Beach"),
+			"isAccessibleForFree": true
+		},
+		{
+			"@context": "https://schema.org",
+			"@type": "Event",
+			"name": "Maine Restaurant Week 2027",
+			"startDate": "2027-03-01",
+			"endDate": "2027-03-12",
+			...offline,
+			"location": place("Restaurants statewide", "Portland"),
+			"organizer": { "@type": "Organization", "name": "Maine Restaurant Week", "url": "https://mainerestaurantweek.com" }
 		}
 	])} />
 
-	<p>After Labor Day, things quiet down fast around here. Funtown Splashtown closed for the year on September 8. Palace Playland's daily schedule ended with the holiday. The Thursday fireworks are done until next summer. People who only know Old Orchard Beach in July assume there's nothing left to do.</p>
+	<p>Winter is the slowest season on this stretch of coast. The amusement parks are closed, the Thursday fireworks are done, and most visitors have gone home. Everything else is still here: seven miles of beach you can walk without passing anyone, a full December calendar in Saco, Biddeford and Kennebunkport, and restaurants in Biddeford that stay busy all year.</p>
 
-	<p>That isn't true. The beach is still there, and you'll have most of it to yourself. The marshes fill with migrating birds, the tupelo trees at Ferry Beach turn crimson, and downtown Saco and Biddeford have a full calendar running into December. Here's what we tell guests who book with us between October and the holidays.</p>
+	<p>This guide covers December 2026 through March 2027. Event dates come from the organizers' own listings; times can change, so check the links before you set out.</p>
 
-	<h2>What's Closed, and What Isn't</h2>
+	<h2>What's Open This Winter</h2>
 
-	<p>Closed until 2027: <a href="/blog/funtown-splashtown-guide">Funtown Splashtown USA</a> (its 2027 season passes are already on sale), the Thursday Night Fireworks, and Palace Playland's daily summer schedule. Check <a href="https://www.palaceplayland.com/plan/" target="_blank" rel="noopener">palaceplayland.com</a> before you count on any late-season ride hours. The Amtrak Downeaster's seasonal stop at Old Orchard Beach also ends in mid-October.</p>
+	<p>Closed until 2027: <a href="/blog/funtown-splashtown-guide">Funtown Splashtown USA</a>, <a href="/blog/palace-playland-guide">Palace Playland</a> and the Thursday Night Fireworks. The Amtrak Downeaster's seasonal stop at Old Orchard Beach is also closed for the winter.</p>
 
-	<p>Still open: the beach itself, all seven miles of it. The state parks and Audubon sanctuaries. The <a href="/blog/things-to-do-saco-maine-outdoors">Eastern Trail</a>. Downtown Biddeford's restaurants. Plenty of OOB restaurants and shops stay open well into fall, though hours get shorter, so call ahead. The Downeaster still stops in Saco year-round, at the Saco Transportation Center.</p>
+	<p>Open: the beach, the state park and Audubon trails (on foot, from the gate), the <a href="/blog/things-to-do-saco-maine-outdoors">Eastern Trail</a>, downtown Saco and Biddeford, and the Downeaster, which stops at the Saco Transportation Center year-round. Some Old Orchard Beach restaurants and shops close for the season or cut their hours, so call ahead.</p>
 
-	<h2>Fall Color at Ferry Beach</h2>
+	<h2>December Holiday Calendar</h2>
 
-	<p>This is our favorite fall recommendation. <a href="/blog/ferry-beach-state-park">Ferry Beach State Park</a> is two miles from the hotel, and its stand of tupelo (black gum) trees grows at the far northern edge of the species' range. In fall the tupelos turn deep crimson, and the 0.4-mile raised boardwalk on the Tupelo Trail takes you right through them. It's flat, it takes half an hour, and almost nobody outside the area knows about it.</p>
+	<p><strong>Festival of Trees: November 27 to December 30</strong> at the Saco Museum on Main Street. Decorated trees fill the museum through the holidays. Details at <a href="https://dyerlibrarysacomuseum.org/festival-of-trees/" target="_blank" rel="noopener">dyerlibrarysacomuseum.org</a>.</p>
 
-	<p>The park's staffed season ends September 30, so check the <a href="https://www.maine.gov/dacf/parks/" target="_blank" rel="noopener">Maine State Parks</a> site for off-season access before you go.</p>
+	<p><strong>Kennebunkport Christmas Prelude: December 3 to 13.</strong> The 45th year of Kennebunkport's holiday festival, about 30 minutes south of the hotel. The Dock Square tree is lit on Friday, December 4 and again on Friday, December 11. Parking in Dock Square fills fast on the weekends, so arrive early. The schedule is at <a href="https://www.christmasprelude.com/" target="_blank" rel="noopener">christmasprelude.com</a>.</p>
 
-	<h2>Fall Birding</h2>
+	<p><strong>Friday, December 4:</strong> the <strong>Saco Tree Lighting</strong> at the Saco Transportation Center, and <strong>Merry &amp; Bright Night</strong> in Biddeford's City Square from 5:30 to 7:30 PM, with a menorah lighting. The two are about five minutes apart.</p>
 
-	<figure>
-		<Image src={marshImg} alt="Scarborough Marsh in fall, a migration stopover north of Saco" loading="lazy" width={1600} height={900} />
-		<figcaption>Scarborough Marsh, about 15 minutes north. Fall migration brings shorebirds and herons through the channels.</figcaption>
-	</figure>
+	<p><strong>Saturday, December 5:</strong> the <strong>Saco Holiday Festival</strong> runs on Main Street during the day, and the <strong>Parade of Lights</strong> follows in the evening. It is the biggest holiday event of the year in Saco. The same day, Old Orchard Beach lights its tree at <strong>Veterans Memorial Park</strong> as part of Celebration by the Sea. Times are posted on the <a href="https://sacomainstreet.org/calendar/" target="_blank" rel="noopener">Saco Main Street calendar</a> and by the <a href="https://www.oldorchardbeachmaine.com/" target="_blank" rel="noopener">Old Orchard Beach Chamber</a>.</p>
 
-	<p>Fall migration is one of the best times to bird on the southern Maine coast. <a href="https://maineaudubon.org/visit/east-point/" target="_blank" rel="noopener">East Point Audubon Sanctuary</a> at the tip of Biddeford Pool is open sunrise to sunset, and more than 260 species have been recorded there. Parking is very limited (roadside, room for about six cars), so go early. <a href="https://maineaudubon.org/visit/scarborough-marsh/" target="_blank" rel="noopener">Scarborough Marsh</a> and the <a href="https://www.fws.gov/refuge/rachel-carson" target="_blank" rel="noopener">Rachel Carson National Wildlife Refuge</a> in Wells are both within 20 minutes. Our <a href="/blog/things-to-do-saco-maine-outdoors">outdoor guide</a> covers all three.</p>
+	<p>If you are coming for the parade, the hotel is a few minutes from Main Street, so you can stay for the evening and skip the drive home in the dark.</p>
 
-	<h2>The Beach in the Off-Season</h2>
+	<h2>Winter Beach Walks</h2>
 
 	<figure>
-		<Image src={oobBeachImg} alt="Old Orchard Beach in the off-season, quiet sand and open space" loading="lazy" width={1600} height={900} />
-		<figcaption>Same seven miles of sand as July, with a small fraction of the people.</figcaption>
+		<Image src={oobBeachImg} alt="Old Orchard Beach in the off-season, with open sand and no crowds" loading="lazy" width={1600} height={900} />
+		<figcaption>Old Orchard Beach, three miles from the hotel.</figcaption>
 	</figure>
 
-	<p>A long walk on <a href="/blog/things-to-do-old-orchard-beach">Old Orchard Beach</a> in October or November is a different experience from summer. Hard-packed sand at low tide, nobody fighting for parking, and the pier with no crowds on it. Bring a real jacket. The wind off the water feels colder than the forecast says.</p>
+	<p><a href="/blog/things-to-do-old-orchard-beach">Old Orchard Beach</a> in winter is hard-packed sand at low tide, easy parking, and the pier with nobody on it. Check the tide chart and go on a falling tide for the widest beach. The wind off the water is colder than the forecast suggests, so bring a hat and gloves even on a sunny day.</p>
 
-	<h2>Pumpkin Harvest Festival: Saturday, October 24</h2>
+	<h2>Ferry Beach and the Tupelo Trail</h2>
 
-	<p>Saco Main Street's <strong>Pumpkin Harvest Festival</strong> runs 11 AM to 3 PM at Dyer Library and C.K. Burns School. There's a pumpkin patch full of decorated pumpkins, a pie-eating contest, live music, pony rides, a carnival area, and more than 60 local vendors. Admission is free. It's about as classic a small-town New England fall day as you'll find, and it's ten minutes from the hotel. Details at <a href="https://sacomainstreet.org/calendar/" target="_blank" rel="noopener">sacomainstreet.org</a>.</p>
+	<p><a href="/blog/ferry-beach-state-park">Ferry Beach State Park</a> is two miles from the hotel. In the off-season the gate is closed, but you can park outside it, without blocking it, and walk in. The park has about 1.7 miles of trails, including the raised boardwalk of the Tupelo Trail. After a good snowfall the trails are used for cross-country skiing and snowshoeing. Check <a href="https://www.maine.gov/ferrybeach" target="_blank" rel="noopener">the park's page</a> for current access.</p>
 
-	<h2>Holiday Shopping in Saco</h2>
+	<h2>Winter Birding</h2>
 
-	<p><strong>Main Street Market: Sunday, November 22, 9 AM to 2 PM</strong> at Thornton Academy's Linnell Gym. This is the fourth year for the market, which brings together more than 60 local artisans and crafters. It's a good place to get a start on holiday shopping with things you won't find anywhere else.</p>
+	<figure>
+		<Image src={marshImg} alt="Scarborough Marsh, about 15 minutes north of Saco" loading="lazy" width={1600} height={900} />
+		<figcaption>Scarborough Marsh, about 15 minutes north.</figcaption>
+	</figure>
 
-	<p><strong>Saco Bucks Saturday: November 28</strong> on Main Street, the Saturday after Thanksgiving, focused on shopping at downtown's local businesses.</p>
+	<p>Maine Audubon says the winter seabirds at <a href="https://maineaudubon.org/visit/east-point/" target="_blank" rel="noopener">East Point Sanctuary</a> in Biddeford Pool can be better than the summer birding: Common Loons, Black Guillemots, Buffleheads, Razorbills and Long-tailed Ducks. In some winters Snowy Owls perch on Wood Island, across the water. The gate is closed from late fall to late spring, so park at the gate (there is room for about six cars) and walk in. A falling tide and a spotting scope help. <a href="https://maineaudubon.org/visit/scarborough-marsh/" target="_blank" rel="noopener">Scarborough Marsh</a> is about 15 minutes north if you want a second stop.</p>
 
-	<h2>Tree Lighting and the Parade of Lights</h2>
+	<h2>Skating and Skiing</h2>
 
-	<p><strong>Saco Tree Lighting: Friday, December 4</strong> at the Saco Transportation Center.</p>
+	<p><strong>The Rink at Thompson's Point</strong> in Portland, about 25 minutes north, is an outdoor rink by the water with skate rentals. It opens the weekend after Thanksgiving, and sessions depend on the weather. Check <a href="https://thompsonspoint.com/" target="_blank" rel="noopener">thompsonspoint.com</a> before you go.</p>
 
-	<p><strong>Holiday Festival & Parade of Lights: Saturday, December 5</strong> on Main Street. The festival runs during the day, and the Parade of Lights follows in the evening with lit floats, dancers, and Santa. This is the biggest holiday event of the year in Saco. Times are posted on the <a href="https://sacomainstreet.org/calendar/" target="_blank" rel="noopener">Saco Main Street calendar</a>. If you're coming for the parade, book a room for the night instead of driving home in the dark. We're a few minutes from Main Street.</p>
+	<p><strong>Pleasant Mountain</strong> in Bridgton, a little over an hour northwest, makes an easy ski day trip, back in time for dinner. Opening day depends on snow, so check <a href="https://www.pleasantmountain.com/" target="_blank" rel="noopener">pleasantmountain.com</a> for the current conditions.</p>
 
 	<h2>Dinner in Biddeford</h2>
 
 	<figure>
 		<Image src={biddefordImg} alt="Downtown Biddeford, Maine, 10 minutes from Saco Bay Hotel" loading="lazy" width={1200} height={800} />
-		<figcaption>Downtown Biddeford, 10 minutes from the hotel. Its restaurants are open year-round.</figcaption>
+		<figcaption>Downtown Biddeford, 10 minutes from the hotel.</figcaption>
 	</figure>
 
-	<p>The off-season is when Biddeford's food scene really stands out. The mill district restaurants don't depend on beach traffic, so they keep going all winter. A cold night with dinner downtown is one of the better things about visiting this time of year. The Palace Diner, in a 1927 dining car, is still the one guests ask about most.</p>
+	<p>Biddeford's mill-district restaurants don't depend on beach traffic, so they stay open through the winter. The Palace Diner, in a 1927 dining car, is the best-known; it is small, so expect a wait on weekends.</p>
 
-	<h2>Walk or Bike the Eastern Trail</h2>
+	<h2>Maine Restaurant Week: March 1 to 12, 2027</h2>
+
+	<p>In early March, restaurants across the state offer set menus and special dinners for <a href="https://mainerestaurantweek.com/" target="_blank" rel="noopener">Maine Restaurant Week</a>, which runs March 1 to 12, 2027. Many of the participating restaurants are in Portland, 25 minutes north. Book the popular ones early.</p>
+
+	<h2>Walk the Eastern Trail</h2>
 
 	<figure>
-		<Image src={trailImg} alt="The Eastern Trail through Saco, a year-round walking and biking route" loading="lazy" width={1200} height={700} />
-		<figcaption>The Eastern Trail runs through Saco and connects to Old Orchard Beach. Quieter in fall than at any other time of year.</figcaption>
+		<Image src={trailImg} alt="The Eastern Trail through Saco, a year-round walking route" loading="lazy" width={1200} height={700} />
+		<figcaption>The Eastern Trail runs through Saco toward Old Orchard Beach.</figcaption>
 	</figure>
 
-	<p>The Eastern Trail is a multi-use rail-trail that runs through Saco, connecting to Old Orchard Beach and continuing toward Portland and Kennebunk. With the leaves turning and the summer cyclists gone, fall is the best time to walk it.</p>
+	<p>The Eastern Trail is a rail-trail that runs through Saco and connects to Old Orchard Beach, then continues toward Portland and Kennebunk. It is flat and easy walking on a dry day; after a storm, expect snow on the path and wear boots.</p>
 
 	<h2>Flying Out for the Holidays?</h2>
 
-	<p>Portland International Jetport (PWM) is about 25 minutes north. Our <a href="/park-and-fly">Park & Fly</a> lets you stay the night before your flight, have hot breakfast, and leave your car in our free lot while you travel. If you'd rather not drive to the terminal, our 24-hour airport shuttle is $30 one way per room.</p>
+	<p>Portland International Jetport (PWM) is about 25 minutes north. With our <a href="/park-and-fly">Park &amp; Fly</a>, you stay the night before your flight, have hot breakfast, and leave your car in our free lot while you travel. If you would rather not drive to the terminal, our 24-hour airport shuttle is $30 one way per room. With early flights and icy roads, it helps to be 25 minutes away the night before.</p>
+
+	<figure>
+		<Image src={lobbyImg} alt="Fireplace lounge in the Saco Bay Hotel lobby" loading="lazy" width={1200} height={800} />
+		<figcaption>The fireplace lounge in our lobby.</figcaption>
+	</figure>
 
 	<div class="tip-box">
-		<strong>Why Fall Is the Best-Kept Secret</strong>
-		<p>Rates are lower than in summer, the roads are empty, and you can park anywhere. Hot breakfast is still included, and the parking is still free. Pair a quiet beach walk with the Tupelo Trail, a festival on Main Street, and dinner in Biddeford, and you have a better weekend than most people get in August. <a href="/rooms">See our rooms</a> or <a href="/book">book direct</a> for the best rate.</p>
+		<strong>Booking a Winter Stay</strong>
+		<p>Winter rates are lower than in summer. Hot breakfast is included every morning, parking is free and on site, and there is a fireplace in the lobby to come back to. <a href="/rooms">See our rooms</a> or <a href="/book">book direct</a> for the best rate.</p>
 	</div>
 </BlogPost>

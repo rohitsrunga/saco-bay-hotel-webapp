@@ -8,7 +8,7 @@ import kingImg from '../assets/property/king-room.jpg';
 
 <Layout
 	title="Park and Fly Hotel Near Portland Jetport (PWM) | Saco Bay Hotel"
-	description="Park and fly at Saco Bay Hotel — 25 minutes from Portland International Jetport (PWM). Free parking, hot breakfast, and an easy drive to the airport."
+	description="Park and fly at Saco Bay Hotel, 25 minutes from Portland International Jetport (PWM). Free parking, hot breakfast, and an easy drive to the airport."
 >
 	<script type="application/ld+json" set:html={JSON.stringify({
 		"@context": "https://schema.org",
@@ -50,25 +50,23 @@ import kingImg from '../assets/property/king-room.jpg';
 
 	<section class="pf-hero bg-warm">
 		<div class="container pf-hero-inner">
-			<span class="eyebrow">Saco Bay Hotel &middot; Saco, Maine</span>
 			<h1>Park & Fly Near Portland Jetport</h1>
-			<p>Stay the night before your flight, leave your car with us while you travel, and skip the airport parking fees. Saco Bay Hotel is 18 miles from Portland International Jetport (PWM) — about 25 minutes on I-95. Free parking the entire time you are away.</p>
+			<p>Stay the night before your flight, leave your car with us while you travel, and skip the airport parking fees. Saco Bay Hotel is 18 miles from Portland International Jetport (PWM), about 25 minutes on I-95. Free parking the entire time you are away.</p>
 			<a href="/book" class="btn-primary">Book Your Stay</a>
 		</div>
 	</section>
 
-	<section class="pf-how bg-coastal textured">
+	<section class="pf-how bg-coastal">
 		<div class="container">
 			<div class="pf-split">
 				<div class="pf-split-image">
 					<Image src={exteriorImg} alt="Aerial view of Saco Bay Hotel and its free on-site parking lot" loading="lazy" width={1000} height={667} />
 				</div>
 				<div class="pf-split-content">
-					<span class="eyebrow">How It Works</span>
-					<h2>Simple Park & Fly</h2>
+					<h2>How Park & Fly Works</h2>
 					<ol class="pf-steps">
 						<li><strong>Check in the night before your flight.</strong> Get a full night's sleep in a real bed instead of driving to the airport at 4 AM.</li>
-						<li><strong>Eat breakfast on us.</strong> Hot breakfast is included every morning. Coffee, eggs, the usual — enough to start your travel day right.</li>
+						<li><strong>Eat breakfast on us.</strong> Hot breakfast is included every morning. Coffee, eggs and the usual breakfast staples.</li>
 						<li><strong>Drive or ride to the airport.</strong> PWM is 25 minutes north on I-95, and early morning traffic is light. Rather not drive? Our 24-hour airport shuttle is $30 one way per room.</li>
 						<li><strong>Leave your car here while you travel.</strong> Free parking, on-site, for the duration of your trip. No daily fees, no shuttle lots, no walking a half-mile from a remote garage.</li>
 						<li><strong>Pick up your car when you land.</strong> Drive back from PWM or take the shuttle back to the hotel. Your car is where you left it.</li>
@@ -80,21 +78,19 @@ import kingImg from '../assets/property/king-room.jpg';
 
 	<section class="pf-comparison bg-warm">
 		<div class="container">
-			<span class="eyebrow">The Math</span>
 			<h2>Airport Parking vs. Park & Fly</h2>
-			<p>Portland Jetport parking runs $14 to $18 per day in the main garage. A week-long trip costs $98 to $126 in parking alone — and you still need to get to the airport. Offsite shuttle lots run $8 to $12 per day, plus the shuttle wait.</p>
-			<p>With Saco Bay Hotel's park and fly, your parking is free. You get a room for the night, hot breakfast in the morning, and a 25-minute drive to the terminal. For most travelers, the hotel room costs less than a week of airport parking — and you start your trip rested instead of rushed.</p>
+			<p>Portland Jetport parking runs $14 to $18 per day in the main garage. A week-long trip costs $98 to $126 in parking alone, and you still need to get to the airport. Offsite shuttle lots run $8 to $12 per day, plus the shuttle wait.</p>
+			<p>With Saco Bay Hotel's park and fly, your parking is free. You get a room for the night, hot breakfast in the morning, and a 25-minute drive to the terminal. For most travelers, the hotel room costs less than a week of airport parking, and you start your trip rested instead of rushed.</p>
 		</div>
 	</section>
 
-	<section class="pf-details bg-coastal textured">
+	<section class="pf-details bg-coastal">
 		<div class="container">
 			<div class="pf-split reverse">
 				<div class="pf-split-image">
 					<Image src={kingImg} alt="Deluxe King room at Saco Bay Hotel" loading="lazy" width={1000} height={667} />
 				</div>
 				<div class="pf-split-content">
-					<span class="eyebrow">Your Stay</span>
 					<h2>What's Included</h2>
 					<ul class="pf-included-list">
 						<li>One night in a Deluxe King, Double Queen, or Suite King room</li>
@@ -106,7 +102,7 @@ import kingImg from '../assets/property/king-room.jpg';
 						<li>Outdoor pool access (seasonal)</li>
 					</ul>
 					<p class="pf-note">Call the front desk at <a href="tel:+12072869600">(207) 286-9600</a> or email <a href="mailto:frontdesk@sacobayhotel.com">frontdesk@sacobayhotel.com</a> to confirm park and fly availability and parking duration for your dates.</p>
-					<a href="/rooms" class="link-underlined">See room details &rarr;</a>
+					<a href="/rooms" class="link-underlined">See room details</a>
 				</div>
 			</div>
 		</div>
@@ -116,7 +112,7 @@ import kingImg from '../assets/property/king-room.jpg';
 		<div class="container pf-cta-inner">
 			<h2>Book Your Park & Fly Stay</h2>
 			<p>Sleep in Saco, fly out of Portland. Your car stays here until you get back.</p>
-			<a href="/book" class="btn-primary">Book Now</a>
+			<a href="/book" class="btn-primary">Book a room</a>
 		</div>
 	</section>
 </Layout>
@@ -131,15 +127,15 @@ import kingImg from '../assets/property/king-room.jpg';
 	}
 
 	.pf-hero h1 {
-		font-size: clamp(3.8rem, 9vw, 6.5rem);
+		font-size: var(--fs-display);
 		line-height: 0.95;
 		color: var(--navy-deep);
 		margin-bottom: 1.5rem;
 	}
 
 	.pf-hero p {
-		font-size: 1.15rem;
-		line-height: 1.8;
+		font-size: var(--fs-lg);
+		line-height: 1.65;
 		color: var(--text-muted);
 		max-width: 660px;
 		margin-bottom: 2rem;
@@ -176,8 +172,8 @@ import kingImg from '../assets/property/king-room.jpg';
 	}
 
 	.pf-split-content p {
-		font-size: 1rem;
-		line-height: 1.8;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		margin-bottom: 1.5rem;
 	}
@@ -193,7 +189,7 @@ import kingImg from '../assets/property/king-room.jpg';
 		padding: 0.8rem 0;
 		padding-left: 2.5rem;
 		position: relative;
-		font-size: 0.95rem;
+		font-size: var(--fs-base);
 		line-height: 1.7;
 		color: var(--text-main);
 		border-bottom: 1px solid var(--border-light);
@@ -213,7 +209,7 @@ import kingImg from '../assets/property/king-room.jpg';
 		background: var(--navy-deep);
 		color: var(--white);
 		border-radius: 50%;
-		font-size: 0.7rem;
+		font-size: var(--fs-xs);
 		font-weight: 700;
 		display: flex;
 		align-items: center;
@@ -231,7 +227,7 @@ import kingImg from '../assets/property/king-room.jpg';
 		padding: 0.6rem 0;
 		padding-left: 1.1rem;
 		position: relative;
-		font-size: 0.92rem;
+		font-size: var(--fs-sm);
 		color: var(--text-main);
 		border-bottom: 1px solid var(--border-light);
 	}
@@ -241,14 +237,14 @@ import kingImg from '../assets/property/king-room.jpg';
 	}
 
 	.pf-included-list li::before {
-		content: "—";
+		content: "•";
 		position: absolute;
 		left: 0;
 		color: var(--accent);
 	}
 
 	.pf-note {
-		font-size: 0.88rem;
+		font-size: var(--fs-sm);
 		color: var(--text-muted);
 		line-height: 1.7;
 		margin-bottom: 1.5rem;
@@ -260,9 +256,7 @@ import kingImg from '../assets/property/king-room.jpg';
 	}
 
 	.link-underlined {
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.14em;
+		font-size: var(--fs-xs);
 		font-weight: 700;
 		color: var(--accent);
 	}
@@ -284,8 +278,8 @@ import kingImg from '../assets/property/king-room.jpg';
 	}
 
 	.pf-comparison p {
-		font-size: 1rem;
-		line-height: 1.8;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		max-width: 700px;
 		margin-bottom: 1.25rem;
@@ -308,7 +302,7 @@ import kingImg from '../assets/property/king-room.jpg';
 	}
 
 	.pf-cta p {
-		font-size: 1.05rem;
+		font-size: var(--fs-base);
 		color: var(--text-muted);
 		margin-bottom: 2rem;
 	}
@@ -331,7 +325,7 @@ import kingImg from '../assets/property/king-room.jpg';
 		}
 
 		.pf-hero h1 {
-			font-size: 3.4rem;
+			font-size: var(--fs-display);
 		}
 
 		.pf-split-content h2,

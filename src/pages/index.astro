@@ -38,36 +38,33 @@ const offers = [
 const roomSlides = [
 	{
 		id: 'king',
-		eyebrow: 'Room To Spread Out',
 		title: 'Deluxe King',
 		image: kingImg,
 		alt: 'Deluxe King room at Saco Bay Hotel Saco Maine',
-		specs: ['2 Guests', '1 King Bed', '350 SQFT'],
-		summary: 'Our biggest room, with enough space to spread out a little.',
+		specs: ['2 guests', '1 king bed', '350 sq ft'],
+		summary: 'A king bed, a work desk and blackout shades.',
 		description:
-			'This is the one to book if you do not want to feel boxed in. You get a king bed, a proper desk, blackout shades, a Keurig, and enough room to toss your bag down and stay awhile.'
+			'A king bed, a proper desk, blackout shades and a Keurig, with 350 square feet to spread out in.'
 	},
 	{
 		id: 'queen',
-		eyebrow: 'Easy And Simple',
-		title: 'Deluxe Queen',
+		title: 'Deluxe Double Queen',
 		image: queenImg,
-		alt: 'Deluxe Queen room at Saco Bay Hotel Saco Maine',
-		specs: ['2 Guests', '1 Queen Bed', '280 SQFT'],
-		summary: 'A straightforward room that works well for a quick coast trip.',
+		alt: 'Deluxe Double Queen room with two queen beds at Saco Bay Hotel',
+		specs: ['Up to 4 guests', '2 queen beds', '280 sq ft'],
+		summary: 'Two queen beds for families and small groups.',
 		description:
-			'Good for one night or a few. It has the same basics as the king rooms, just in a tighter layout that keeps things easy.'
+			'The same desk, Keurig and blackout shades as the king rooms, with two queen beds for up to four guests.'
 	},
 	{
 		id: 'double',
-		eyebrow: 'More Elbow Room',
 		title: 'Suite King',
 		image: suiteImg,
 		alt: 'Suite King room at Saco Bay Hotel Maine',
-		specs: ['2 Guests', '1 King Bed', 'Suite'],
+		specs: ['Up to 4 guests', '1 king bed', 'Living area'],
 		summary: 'A full suite when you want more space than a standard room gives you.',
 		description:
-			'If you are planning to be out all day and want a room that still feels good to come back to, this is the one. It gives you a king bed and extra living space without getting fussy about it.'
+			'A king bed plus a living area with a sofa and a dining table, for longer stays or when you want room to spread out after a day out.'
 	}
 ];
 
@@ -75,7 +72,7 @@ const roomsHref = `${import.meta.env.BASE_URL}rooms`;
 const experienceHref = `${import.meta.env.BASE_URL}experience`;
 ---
 
-<Layout title="Saco Bay Hotel | Minutes from Old Orchard Beach, Maine" description="Stay at Saco Bay Hotel in Saco, ME — 3 miles from Old Orchard Beach pier, Palace Playland & southern Maine's best beaches. Book direct for best rates.">
+<Layout title="Saco Bay Hotel | Minutes from Old Orchard Beach, Maine" description="Stay at Saco Bay Hotel in Saco, ME, 3 miles from Old Orchard Beach pier, Palace Playland & southern Maine's best beaches. Book direct for best rates.">
 	<link rel="preload" as="image" href={optimizedHero.src} fetchpriority="high" slot="head" />
 	<section id="home" class="hero-press">
 		<div id="hero-placeholder" class="hero-image-overlay" style={`background: url('${optimizedHero.src}') center/cover no-repeat;`}></div>
@@ -92,22 +89,22 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 					<div class="hero-logo-wrapper fade-in-up">
 						<img
 							class="main-logo"
-							src={`${import.meta.env.BASE_URL}assets/SB.png`}
+							src={`${import.meta.env.BASE_URL}assets/saco-bay-logo.png`}
 							alt="Saco Bay Hotel logo"
 							fetchpriority="high"
-							width="2304"
-							height="1728"
+							width="640"
+							height="640"
 						/>
 					</div>
 					<div class="hero-slogan-box fade-in-up">
 						<div class="hero-logo-wrapper hero-logo-mobile">
 							<img
 								class="main-logo"
-								src={`${import.meta.env.BASE_URL}assets/SB.png`}
+								src={`${import.meta.env.BASE_URL}assets/saco-bay-logo.png`}
 								alt="Saco Bay Hotel logo"
 								fetchpriority="high"
-								width="2304"
-								height="1728"
+								width="640"
+								height="640"
 							/>
 						</div>
 						<div class="slogan-divider-line"></div>
@@ -137,34 +134,34 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 							<div class="rooms-section">
 								<div class="custom-input-box">
 									<select id="rooms-count" class="select-reset">
-										<option value="1" selected>1 ROOM</option>
-										<option value="2">2 ROOMS</option>
-										<option value="3">3 ROOMS</option>
-										<option value="4">4 ROOMS</option>
-										<option value="5">5 ROOMS</option>
+										<option value="1" selected>1 room</option>
+										<option value="2">2 rooms</option>
+										<option value="3">3 rooms</option>
+										<option value="4">4 rooms</option>
+										<option value="5">5 rooms</option>
 									</select>
 								</div>
 							</div>
 							<div class="occupancy-section">
 								<div class="custom-input-box">
 									<select id="adults-count" class="select-reset">
-										<option value="1" selected>1 ADULT</option>
-										<option value="2">2 ADULTS</option>
-										<option value="3">3 ADULTS</option>
-										<option value="4">4 ADULTS</option>
-										<option value="5">5 ADULTS</option>
-										<option value="6">6 ADULTS</option>
-										<option value="7">7 ADULTS</option>
-										<option value="8">8 ADULTS</option>
-										<option value="9">9 ADULTS</option>
-										<option value="10">10 ADULTS</option>
+										<option value="1" selected>1 adult</option>
+										<option value="2">2 adults</option>
+										<option value="3">3 adults</option>
+										<option value="4">4 adults</option>
+										<option value="5">5 adults</option>
+										<option value="6">6 adults</option>
+										<option value="7">7 adults</option>
+										<option value="8">8 adults</option>
+										<option value="9">9 adults</option>
+										<option value="10">10 adults</option>
 									</select>
 								</div>
 							</div>
 						</div>
 
 						<button id="main-book-btn" class="btn-primary booking-submit">
-							BOOK YOUR STAY
+							Check availability
 						</button>
 					</div>
 				</div>
@@ -172,7 +169,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 				<div class="testimonials-carousel" aria-label="Offers and promotions">
 					<div class="testimonials-header">
-						<span class="eyebrow hero-eyebrow">Current Offers &amp; Promotions</span>
+						<span class="eyebrow hero-eyebrow">Book direct and save</span>
 					</div>
 					<div class="testimonial-carousel-shell">
 						<button class="testimonial-nav prev" type="button" aria-label="Previous offer">‹</button>
@@ -186,15 +183,15 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 												<span class="offer-title">{offer.title}</span>
 												<p class="offer-detail">{offer.detail}</p>
 											</div>
-											<a href={`${import.meta.env.BASE_URL}book`} class="offer-cta">Book Now →</a>
+											<a href={`${import.meta.env.BASE_URL}book`} class="offer-cta">Book this rate</a>
 										</article>
 									))
 								}
 							</div>
 						</div>
-						<button class="testimonial-nav next" type="button" aria-label="Next testimonial">›</button>
+						<button class="testimonial-nav next" type="button" aria-label="Next offer">›</button>
 					</div>
-					<div class="testimonial-dots" aria-label="Testimonial pagination">
+					<div class="testimonial-dots" aria-label="Offer pagination">
 						{
 							offers.map((_, index) => (
 								<button
@@ -389,30 +386,23 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		startAutoplay();
 	</script>
 
-	<section class="experience bg-coastal textured">
+	<section class="experience bg-coastal">
 		<div class="container">
-			<div class="section-header section-header-dark">
-				<span class="section-kicker">Welcome In</span>
-			</div>
 			<div class="experience-block">
 				<div class="experience-visual">
 					<Image src={exteriorImg} alt="Covered front entrance at Saco Bay Hotel in Saco Maine" loading="lazy" width={900} height={600} />
 				</div>
 					<div class="experience-content">
-					<h2 class="experience-heading"><span class="serif-italic">Close to Everything</span></h2>
-					<p>We are in Saco, close to Old Orchard Beach, Camp Ellis, Ferry Beach, and downtown Biddeford. If you know the area, you know that means you can get to just about everything without making a whole day out of the drive.</p>
-					<p>This is a good spot for beach weekends, family trips, and a few days on the coast when you want a clean room, an easy place to park, and no nonsense.</p>
-					<a href="/book" class="btn-primary">Book Now</a>
+					<h2 class="experience-heading">Three Miles from Old Orchard Beach</h2>
+					<p>We are on North Street in Saco, seven minutes from the Old Orchard Beach pier and a short drive from Camp Ellis, Ferry Beach and downtown Biddeford.</p>
+					<p>It works well for beach weekends, family trips and a few days on the coast. Parking is free and on site, and hot breakfast is included every morning.</p>
+					<a href="/book" class="btn-primary">Book a room</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
 	<section id="rooms" class="suites-vertical-gallery bg-navy">
-		<div class="rooms-intro container section-header section-header-light">
-			<span class="section-kicker">Our Rooms</span>
-		</div>
-
 		<div class="rooms-carousel-shell rooms-carousel-desktop">
 			<button class="rooms-nav prev" type="button" aria-label="Previous room">‹</button>
 			<div class="rooms-carousel-viewport">
@@ -425,12 +415,11 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 								</div>
 								<div class="room-slide-caption">
 									<div>
-										<span class="eyebrow">{room.eyebrow}</span>
 										<h2>{room.title}</h2>
 										<p>{room.summary}</p>
 									</div>
 									<a href={roomsHref} class="room-see-more">
-										See More <span aria-hidden="true">→</span>
+										See room details
 									</a>
 								</div>
 							</article>
@@ -464,11 +453,10 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 									<Image src={room.image} alt={room.alt} loading={i === 0 ? 'eager' : 'lazy'} width={800} height={534} />
 								</div>
 								<div class="room-mobile-content">
-									<span class="eyebrow">{room.eyebrow}</span>
 									<h2>{room.title}</h2>
 									<p>{room.summary}</p>
 									<a href={roomsHref} class="room-see-more">
-										See More <span aria-hidden="true">→</span>
+										See room details
 									</a>
 								</div>
 							</article>
@@ -608,32 +596,28 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		renderRoomSlide(0);
 	</script>
 
-	<section id="amenities" class="amenities-magazine bg-mist textured">
+	<section id="amenities" class="amenities-magazine bg-mist">
 		<div class="container">
-			<div class="section-header section-header-dark">
-				<span class="section-kicker">Our Amenities</span>
-			</div>
 			<div class="amenities-magazine-layout">
 				<div class="amenity-visual">
 					<div class="visual-stack">
 						<div class="visual-main" style={`background-image: url('${optimizedLobby.src}')`}></div>
-						<div class="visual-accent"></div>
 					</div>
 				</div>
 				<div class="amenity-content-right">
-					<h2 class="amenity-heading">The Stuff <span class="serif-italic">That Matters</span></h2>
+					<h2 class="amenity-heading">Breakfast, Parking &amp; an Airport Shuttle</h2>
 					<div class="amenities-feature-card">
 						<div class="amenities-summary-grid">
-							<p class="amenity-subtext">Hot breakfast in the morning, free parking, fast WiFi, and the basics handled so you can get on with your trip to Main St or OOB.</p>
+							<p class="amenity-subtext">Hot breakfast every morning, free parking and fast WiFi, plus a 24-hour shuttle to the Portland airport.</p>
 							<div class="amenities-summary-side">
 								<ul class="amenity-highlight-list">
 									<li>Hot breakfast included daily</li>
 									<li>Free on-site parking</li>
 									<li>24-hour airport shuttle ($30 one way per room)</li>
-									<li>Fast, reliable WiFi</li>
+									<li>Fast WiFi</li>
 								</ul>
 							</div>
-								<a href={experienceHref} class="amenity-detail-link">See the full list of our amenities & attractions →</a>
+								<a href={experienceHref} class="amenity-detail-link">See all amenities</a>
 						</div>
 					</div>
 				</div>
@@ -645,21 +629,20 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		<div class="container">
 			<div class="blog-teaser-header">
 				<div>
-					<span class="eyebrow">Local Guide</span>
-					<h2>Know Before You Go</h2>
+					<h2>Guides to the Area</h2>
 				</div>
-				<a href="/blog" class="blog-teaser-all">See all guides →</a>
+				<a href="/blog" class="blog-teaser-all">See all guides</a>
 			</div>
 			<div class="blog-teaser-grid">
 				<a href="/blog/things-to-do-old-orchard-beach" class="blog-teaser-card">
 					<span class="blog-teaser-cat">Destination Guide</span>
-					<h3>The Ultimate Guide to Old Orchard Beach</h3>
+					<h3>A Visitor's Guide to Old Orchard Beach</h3>
 					<p>Seven miles of beach, a 500-foot wooden pier, and the last traditional beachfront amusement park in New England.</p>
 				</a>
 				<a href="/blog/fall-winter-saco-old-orchard-beach" class="blog-teaser-card">
 					<span class="blog-teaser-cat">Seasonal Guide</span>
-					<h3>Fall & Winter in Saco and Old Orchard Beach</h3>
-					<p>Fall color at Ferry Beach, the Pumpkin Harvest Festival, Saco's Parade of Lights, and what's still open after Labor Day.</p>
+					<h3>Winter in Saco and Old Orchard Beach</h3>
+					<p>Saco's Parade of Lights on December 5, Kennebunkport's Christmas Prelude, winter beach walks, and what's open until spring.</p>
 				</a>
 				<a href="/blog/boston-to-old-orchard-beach" class="blog-teaser-card">
 					<span class="blog-teaser-cat">Travel Guide</span>
@@ -672,16 +655,13 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	<section id="location" class="location-map-style">
 		<div class="container">
-			<div class="section-header section-header-dark location-section-header">
-				<span class="section-kicker">Our Location</span>
-			</div>
 			<div class="location-map-grid">
 				<div class="location-map-info">
 					<div class="location-hotel-visual">
 						<Image src={buildingImg} alt="Aerial view of Saco Bay Hotel off I-95 in Saco Maine" loading="lazy" width={800} height={534} />
 					</div>
 					<div class="location-text-content">
-						<h2 class="location-heading">Where to Find Us</h2>
+						<h2 class="location-heading">352 North Street, Saco</h2>
 						<p>You will find us at 352 North Street in Saco, just a short drive from Old Orchard Beach, Camp Ellis, downtown Saco, and Biddeford. It is an easy spot to use as a base if you want the beach nearby but do not want to be stuck right in the middle of the summer crowd.</p>
 
 						<div class="location-contact-minimal">
@@ -691,8 +671,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 						</div>
 
 						<div class="location-ctas-map">
-							<a href="https://www.google.com/maps/search/?api=1&query=352+North+St+Saco+ME" target="_blank" class="link-underlined-dark">Open in Maps &rarr;</a>
-							<a href="/book" class="btn-primary">Book Now</a>
+							<a href="https://www.google.com/maps/search/?api=1&query=352+North+St+Saco+ME" target="_blank" class="link-underlined-dark">Open in Maps ↗</a>
+							<a href="/book" class="btn-primary">Book a room</a>
 						</div>
 					</div>
 				</div>
@@ -799,25 +779,22 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.hero-tagline {
 		font-family: inherit;
-		font-size: 0.8rem;
-		text-transform: uppercase;
-		letter-spacing: 0.3rem;
-		color: rgba(255, 255, 255, 0.7);
-		margin: 0 0 0.6rem 0;
+		font-size: var(--fs-sm);
+		color: rgba(255, 255, 255, 0.82);
+		margin: 0 0 0.85rem 0;
 		font-weight: 400;
 		line-height: 1.6;
 	}
 
 	.hero-h1 {
-		font-family: inherit;
-		font-size: 1.15rem;
-		text-transform: uppercase;
-		letter-spacing: 0.35rem;
+		font-family: var(--font-serif);
+		font-size: clamp(2.1rem, 3.4vw, 3rem);
 		color: var(--white);
-		margin: 0 0 0.5rem 0;
+		margin: 0;
 		font-weight: 400;
-		line-height: 1.6;
-		white-space: nowrap;
+		line-height: 1.06;
+		letter-spacing: -0.022em;
+		max-width: 16ch;
 	}
 
 		.slogan-divider-line {
@@ -828,11 +805,10 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		}
 
 	.hero-subhead {
-		font-size: 0.95rem;
+		font-size: var(--fs-base);
 		color: rgba(255, 255, 255, 0.82);
 		line-height: 1.7;
 		margin: 0;
-		letter-spacing: 0.02em;
 	}
 
 	.booking-widget-container {
@@ -866,18 +842,29 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.date-box {
 		position: relative;
-		background: var(--bg-mist);
-		padding: 0.8rem;
+		background: var(--white);
+		border: 1px solid var(--border-light);
+		padding: 0.85rem;
 		text-align: center;
+		transition: var(--t-ui);
+	}
+
+	.date-box:hover,
+	.custom-input-box:hover {
+		border-color: var(--border-blue);
+	}
+
+	.date-box:focus-within,
+	.custom-input-box:focus-within {
+		outline: 2px solid var(--focus-ring);
+		outline-offset: 2px;
 	}
 
 	.date-box .label {
-		font-size: 0.55rem;
-		text-transform: uppercase;
-		letter-spacing: 0.12em;
+		font-size: var(--fs-xs);
 		display: block;
-		margin-bottom: 0.5rem;
-		opacity: 0.8;
+		margin-bottom: 0.35rem;
+		color: var(--text-muted);
 	}
 
 	.date-box .day {
@@ -889,10 +876,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.date-box .month {
-		font-size: 0.65rem;
-		text-transform: uppercase;
-		font-weight: 800;
-		letter-spacing: 0.05em;
+		font-size: var(--fs-xs);
+		color: var(--text-muted);
 	}
 
 	.booking-details-row {
@@ -902,8 +887,11 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.custom-input-box {
-		background: var(--bg-mist);
-		height: 45px;
+		position: relative;
+		background: var(--white);
+		border: 1px solid var(--border-light);
+		height: 48px;
+		transition: var(--t-ui);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -915,9 +903,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		border: none;
 		width: 100%;
 		font-family: var(--font-sans);
-		font-size: 0.6rem;
-		font-weight: 800;
-		text-transform: uppercase;
+		font-size: var(--fs-sm);
+		font-weight: 500;
 		color: var(--navy-deep);
 		cursor: pointer;
 		text-align: center;
@@ -932,7 +919,21 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.booking-submit {
 		width: 100%;
-		padding: 1.4rem;
+		padding: 1.15rem;
+	}
+
+	/* Chevron so the selects read as controls */
+	.custom-input-box::after {
+		content: "";
+		position: absolute;
+		right: 0.9rem;
+		top: 50%;
+		width: 6px;
+		height: 6px;
+		border-right: 1.5px solid var(--text-muted);
+		border-bottom: 1.5px solid var(--text-muted);
+		transform: translateY(-70%) rotate(45deg);
+		pointer-events: none;
 	}
 
 	.testimonials-carousel {
@@ -949,14 +950,14 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.hero-eyebrow {
-		color: var(--white);
+		color: rgba(255, 255, 255, 0.88);
 		margin-bottom: 0;
 	}
 
 	.testimonial-carousel-shell {
 		position: relative;
 		width: 100%;
-		max-width: 900px;
+		max-width: 1080px;
 		margin: 0 auto;
 	}
 
@@ -966,29 +967,26 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.testimonials-track {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 240px));
-		gap: 1rem;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.75rem;
 		justify-content: center;
 	}
 
 	.testimonial-card {
-		background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(242, 247, 252, 0.92) 100%);
+		background: var(--white);
 		color: var(--navy-deep);
-		padding: 1.1rem 1.15rem 1.2rem;
-		border: 1px solid rgba(255, 255, 255, 0.35);
-		box-shadow: 0 10px 24px rgba(30, 45, 75, 0.12);
-		min-height: 170px;
+		padding: 1.15rem 1.2rem 1.2rem;
+		min-height: 168px;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		backdrop-filter: blur(10px);
 	}
 
 	.offer-discount {
-		font-family: var(--font-sans);
-		font-size: 1.55rem;
-		font-weight: 800;
-		letter-spacing: 0.04em;
+		font-family: var(--font-serif);
+		font-size: 1.85rem;
+		font-weight: 400;
+		letter-spacing: -0.02em;
 		color: var(--navy-deep);
 		line-height: 1;
 		margin-bottom: 0.65rem;
@@ -1004,15 +1002,13 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.offer-title {
 		font-family: var(--font-sans);
-		font-size: 0.68rem;
-		font-weight: 800;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		font-size: var(--fs-sm);
+		font-weight: 600;
 		color: var(--navy-deep);
 	}
 
 	.offer-detail {
-		font-size: 0.78rem;
+		font-size: var(--fs-sm);
 		color: var(--text-muted);
 		line-height: 1.5;
 		margin: 0;
@@ -1020,10 +1016,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.offer-cta {
 		font-family: var(--font-sans);
-		font-size: 0.62rem;
-		font-weight: 800;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		font-size: var(--fs-xs);
+		font-weight: 600;
 		color: var(--navy-deep);
 		border-bottom: 1px solid rgba(30, 45, 75, 0.25);
 		padding-bottom: 0.2rem;
@@ -1048,25 +1042,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		z-index: 2;
 	}
 
-	.section-kicker {
-		display: inline-flex;
-		align-items: center;
-		gap: 1rem;
-		font-family: var(--font-sans);
-		text-transform: uppercase;
-		font-size: 0.74rem;
-		font-weight: 800;
-		letter-spacing: 0.18em;
-	}
-
-	.section-kicker::before {
-		content: "";
-		width: 34px;
-		height: 1px;
-		background: currentColor;
-		opacity: 0.85;
-	}
-
 	.section-title {
 		font-size: 3.5rem;
 		line-height: 1.06;
@@ -1074,15 +1049,13 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.section-title strong {
-		font-weight: 800;
+		font-weight: 600;
 	}
 
-	.section-header-dark .section-kicker,
 	.section-header-dark .section-title {
 		color: var(--navy-deep);
 	}
 
-	.section-header-light .section-kicker,
 	.section-header-light .section-title {
 		color: var(--white);
 	}
@@ -1117,7 +1090,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		object-fit: cover;
 		object-position: 50% 12%;
 		border: 1px solid var(--border-blue);
-		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
 	}
 
 	.experience-content {
@@ -1125,24 +1097,24 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.experience-heading {
-		font-size: 3.8rem;
-		line-height: 1.1;
-		margin-bottom: 2.5rem;
+		font-size: var(--fs-2xl);
+		line-height: 1.06;
+		margin-bottom: 1.75rem;
 		color: var(--navy-deep);
 		font-family: var(--font-serif);
 	}
 
 	.experience-heading strong {
-		font-weight: 800;
+		font-weight: 600;
 		color: var(--text-main);
 	}
 
 	.experience-content p {
-		font-size: 1.15rem;
-		font-family: var(--font-serif);
+		font-size: var(--fs-lg);
 		color: var(--text-muted);
-		line-height: 1.8;
-		margin-bottom: 2rem;
+		line-height: 1.6;
+		margin-bottom: 1.5rem;
+		max-width: 34rem;
 	}
 
 	.suites-vertical-gallery {
@@ -1201,7 +1173,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		max-height: 520px;
 		object-fit: cover;
 		border: 1px solid rgba(255, 255, 255, 0.08);
-		box-shadow: 0 18px 42px rgba(30, 45, 75, 0.16);
 	}
 
 	.room-slide-caption {
@@ -1214,7 +1185,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.room-slide-caption .eyebrow {
-		color: #7A9DC4;
+		color: var(--text-on-navy);
 		margin-bottom: 0.55rem;
 	}
 
@@ -1226,9 +1197,9 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.room-slide-caption p {
-		font-size: 0.9rem;
+		font-size: var(--fs-sm);
 		line-height: 1.65;
-		color: #6A85A8;
+		color: var(--text-on-navy);
 		max-width: 31rem;
 	}
 
@@ -1244,7 +1215,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 1.2rem;
+		font-size: var(--fs-lg);
 		line-height: 1;
 		cursor: pointer;
 		z-index: 3;
@@ -1293,7 +1264,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.room-mobile-content .eyebrow {
-		color: #7A9DC4;
+		color: var(--text-on-navy);
 		margin-bottom: 0.5rem;
 	}
 
@@ -1304,9 +1275,9 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.room-mobile-content p {
-		font-size: 0.9rem;
+		font-size: var(--fs-sm);
 		line-height: 1.65;
-		color: #6A85A8;
+		color: var(--text-on-navy);
 		margin-bottom: 1rem;
 	}
 
@@ -1315,10 +1286,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		align-items: center;
 		gap: 0.5rem;
 		font-family: var(--font-sans);
-		text-transform: uppercase;
-		letter-spacing: 0.14em;
-		font-size: 0.68rem;
-		font-weight: 800;
+		font-size: var(--fs-xs);
+		font-weight: 600;
 		color: var(--white);
 		padding-bottom: 0.25rem;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -1348,32 +1317,20 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		height: 600px;
 		background-size: cover;
 		background-position: center;
-		border: 1px solid var(--border-blue);
 		position: relative;
 		z-index: 2;
 	}
 
-	.visual-accent {
-		position: absolute;
-		bottom: -2rem;
-		right: -2rem;
-		width: 100%;
-		height: 100%;
-		border: 1px solid var(--accent);
-		z-index: 1;
-	}
 
 	.amenities-feature-card {
-		background: rgba(255, 255, 255, 0.78);
-		border: 1px solid rgba(30, 45, 75, 0.15);
-		box-shadow: 0 18px 50px rgba(30, 45, 75, 0.08);
+		background: var(--white);
+		border: 1px solid var(--border-light);
 		padding: 2.5rem;
-		backdrop-filter: blur(8px);
 	}
 
 	.amenity-heading {
-		font-size: 4rem;
-		line-height: 1.08;
+		font-size: var(--fs-2xl);
+		line-height: 1.06;
 		margin-bottom: 1.5rem;
 		color: var(--navy-deep);
 	}
@@ -1392,9 +1349,9 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.amenity-subtext {
-		font-size: 1.1rem;
+		font-size: var(--fs-base);
 		color: var(--text-muted);
-		line-height: 1.8;
+		line-height: 1.65;
 		margin-bottom: 0;
 	}
 
@@ -1408,13 +1365,15 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.amenity-highlight-list li {
 		color: var(--navy-deep);
-		font-weight: 600;
+		font-size: var(--fs-sm);
+		font-weight: 500;
+		line-height: 1.45;
 		padding-left: 1.25rem;
 		position: relative;
 	}
 
 	.amenity-highlight-list li::before {
-		content: "—";
+		content: "•";
 		position: absolute;
 		left: 0;
 		color: var(--accent);
@@ -1424,13 +1383,11 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		display: inline-flex;
 		align-items: center;
 		font-family: var(--font-sans);
-		text-transform: uppercase;
-		letter-spacing: 0.12em;
-		font-size: 0.78rem;
-		font-weight: 800;
+		font-size: var(--fs-sm);
+		font-weight: 600;
 		color: var(--navy-deep);
 		border-bottom: 1px solid rgba(30, 45, 75, 0.25);
-		padding-bottom: 0.35rem;
+		padding-bottom: 0.3rem;
 	}
 
 	.amenity-detail-link:hover {
@@ -1459,9 +1416,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.blog-teaser-all {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
+		font-size: var(--fs-xs);
 		font-weight: 700;
 		color: var(--accent);
 		white-space: nowrap;
@@ -1479,7 +1434,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	.blog-teaser-card {
 		background: rgba(255, 255, 255, 0.7);
 		border: 1px solid rgba(30, 45, 75, 0.08);
-		box-shadow: 0 8px 24px rgba(30, 45, 75, 0.06);
 		padding: 2rem;
 		display: flex;
 		flex-direction: column;
@@ -1489,14 +1443,11 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.blog-teaser-card:hover {
 		transform: translateY(-3px);
-		box-shadow: 0 16px 40px rgba(30, 45, 75, 0.11);
 	}
 
 	.blog-teaser-cat {
-		font-size: 0.6rem;
+		font-size: var(--fs-xs);
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
 		color: var(--accent);
 	}
 
@@ -1507,8 +1458,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.blog-teaser-card p {
-		font-size: 0.9rem;
-		line-height: 1.75;
+		font-size: var(--fs-sm);
+		line-height: 1.65;
 		color: var(--text-muted);
 	}
 
@@ -1540,14 +1491,11 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		height: 100%;
 		background: rgba(255, 255, 255, 0.92);
 		padding: 2.25rem;
-		box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
-		backdrop-filter: blur(8px);
 		border: 1px solid rgba(255, 255, 255, 0.6);
 	}
 
 	.location-hotel-visual {
 		margin-bottom: 1.75rem;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 	}
 
 	.location-hotel-visual img {
@@ -1557,25 +1505,24 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	}
 
 	.location-text-content p {
-		font-size: 0.95rem;
+		font-size: var(--fs-base);
 		line-height: 1.7;
 		color: #4E6080;
 		margin-bottom: 1.75rem;
 	}
 
 	.location-heading {
-		font-family: var(--font-sans);
-		font-weight: 300;
-		font-size: 1.8rem;
-		letter-spacing: 0.1em;
-		line-height: 1.3;
+		font-family: var(--font-serif);
+		font-weight: 400;
+		font-size: var(--fs-xl);
+		line-height: 1.15;
 		margin-bottom: 1.5rem;
 		color: #1E2D4B;
 	}
 
 	.location-contact-minimal {
 		margin-bottom: 1.5rem;
-		font-size: 0.85rem;
+		font-size: var(--fs-sm);
 		line-height: 1.6;
 		color: #263452;
 	}
@@ -1598,10 +1545,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 
 	.link-underlined-dark {
 		font-family: var(--font-sans);
-		text-transform: uppercase;
-		font-size: 0.7rem;
-		font-weight: 800;
-		letter-spacing: 0.15em;
+		font-size: var(--fs-xs);
+		font-weight: 600;
 		color: var(--navy-deep);
 		padding-bottom: 0.5rem;
 		border-bottom: 1px solid rgba(30, 45, 75, 0.2);
@@ -1615,7 +1560,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		height: 100%;
 		background: var(--bg-warm);
 		padding: 0.8rem;
-		box-shadow: 0 18px 40px rgba(30, 45, 75, 0.12);
 		border: 1px solid rgba(30, 45, 75, 0.08);
 	}
 
@@ -1741,7 +1685,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 			min-height: 330px;
 			max-height: 380px;
 			border: 1px solid rgba(255, 255, 255, 0.08);
-			box-shadow: 0 16px 36px rgba(30, 45, 75, 0.16);
 		}
 
 		.rooms-mobile-nav {
@@ -1778,9 +1721,6 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 			height: 400px;
 		}
 
-		.visual-accent {
-			display: none;
-		}
 
 		.amenity-highlight-list {
 			grid-template-columns: 1fr;
@@ -1852,9 +1792,9 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		}
 
 		.hero-h1 {
-			letter-spacing: 0.15rem;
-			font-size: 0.85rem;
-			white-space: nowrap;
+			font-size: clamp(1.9rem, 8vw, 2.4rem);
+			max-width: 14ch;
+			margin: 0 auto;
 		}
 
 		.booking-widget-container {
@@ -1967,7 +1907,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		}
 
 		.testimonial-card p {
-			font-size: 0.9rem;
+			font-size: var(--fs-sm);
 		}
 
 		.testimonial-nav {

@@ -186,8 +186,8 @@ if (heroImage) {
 	}
 
 	.post-content p {
-		font-size: 1rem;
-		line-height: 1.85;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		margin-bottom: 1.25rem;
 	}
@@ -197,8 +197,8 @@ if (heroImage) {
 	}
 
 	.post-content li {
-		font-size: 0.97rem;
-		line-height: 1.8;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		margin-bottom: 0.4rem;
 	}
@@ -228,11 +228,10 @@ if (heroImage) {
 		width: 100%;
 		height: 340px;
 		object-fit: cover;
-		box-shadow: 0 8px 28px rgba(30, 45, 75, 0.12);
 	}
 
 	.post-content figcaption {
-		font-size: 0.78rem;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 		padding: 0.5rem 0 0;
 		font-style: italic;
@@ -267,9 +266,7 @@ if (heroImage) {
 	.post-content .tip-box strong,
 	.post-content .update-note strong.note-label {
 		display: block;
-		font-size: 0.65rem;
-		text-transform: uppercase;
-		letter-spacing: 0.2em;
+		font-size: var(--fs-xs);
 		margin-bottom: 0.5rem;
 		color: var(--navy-deep);
 	}
@@ -289,11 +286,9 @@ if (heroImage) {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		font-size: 0.7rem;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 		margin-bottom: 1.5rem;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
 	}
 
 	.post-breadcrumb a:hover {
@@ -301,15 +296,15 @@ if (heroImage) {
 	}
 
 	.post-header h1 {
-		font-size: clamp(2.2rem, 5vw, 3.8rem);
+		font-size: var(--fs-display);
 		line-height: 1.05;
 		color: var(--navy-deep);
 		margin-bottom: 1.25rem;
 	}
 
 	.post-deck {
-		font-size: 1.1rem;
-		line-height: 1.75;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		max-width: 680px;
 		margin-bottom: 2rem;
@@ -318,9 +313,7 @@ if (heroImage) {
 	.post-meta-bar {
 		display: flex;
 		gap: 2rem;
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.14em;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 	}
 
@@ -355,19 +348,16 @@ if (heroImage) {
 	}
 
 	.post-content .related-card:hover {
-		box-shadow: 0 10px 24px rgba(30, 45, 75, 0.1);
 		transform: translateY(-2px);
 	}
 
 	.related-category {
-		font-size: 0.62rem;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 	}
 
 	.related-title {
-		font-size: 0.95rem;
+		font-size: var(--fs-base);
 		font-weight: 600;
 		line-height: 1.4;
 		color: var(--navy-deep);
@@ -440,7 +430,6 @@ if (heroImage) {
 		background: rgba(255, 255, 255, 0.85);
 		border: 1px solid rgba(30, 45, 75, 0.1);
 		border-top: none;
-		box-shadow: 0 12px 32px rgba(30, 45, 75, 0.07);
 		padding: 2rem;
 		margin-bottom: 2rem;
 	}
@@ -452,7 +441,7 @@ if (heroImage) {
 	}
 
 	.sidebar-card p {
-		font-size: 0.85rem;
+		font-size: var(--fs-sm);
 		line-height: 1.7;
 		color: var(--text-muted);
 		margin-bottom: 1.25rem;
@@ -464,7 +453,7 @@ if (heroImage) {
 	}
 
 	.sidebar-amenities li {
-		font-size: 0.82rem;
+		font-size: var(--fs-sm);
 		color: var(--navy-deep);
 		font-weight: 600;
 		padding: 0.35rem 0;
@@ -474,7 +463,7 @@ if (heroImage) {
 	}
 
 	.sidebar-amenities li::before {
-		content: "—";
+		content: "•";
 		position: absolute;
 		left: 0;
 		color: var(--accent);
@@ -492,16 +481,14 @@ if (heroImage) {
 	}
 
 	.sidebar-links h4 {
-		font-size: 0.65rem;
-		text-transform: uppercase;
-		letter-spacing: 0.2em;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 		margin-bottom: 1rem;
 	}
 
 	.sidebar-links a {
 		display: block;
-		font-size: 0.85rem;
+		font-size: var(--fs-sm);
 		font-weight: 600;
 		color: var(--navy-deep);
 		padding: 0.5rem 0;

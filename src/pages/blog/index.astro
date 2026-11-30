@@ -41,9 +41,8 @@ const formatDate = (iso: string) => {
 
 	<section class="blog-hero bg-warm">
 		<div class="container blog-hero-inner">
-			<span class="eyebrow">Saco Bay Hotel</span>
 			<h1>Local Guide to Saco, Old Orchard Beach & Southern Maine</h1>
-			<p>We have been in Saco for a long time. This is the stuff we tell every guest who asks what to do, where to go, and what is worth the drive.</p>
+			<p>Beaches, parks, trails and restaurants near the hotel, with drive times from Saco. Visiting this winter? Start with the <a href="/blog/fall-winter-saco-old-orchard-beach">winter 2026–27 guide</a>.</p>
 		</div>
 	</section>
 
@@ -90,7 +89,7 @@ const formatDate = (iso: string) => {
 		</div>
 	</section>
 
-	<section class="blog-list bg-mist textured">
+	<section class="blog-list bg-mist">
 		<div class="container">
 			<div class="posts-grid">
 				{posts.map((post) => (
@@ -103,7 +102,7 @@ const formatDate = (iso: string) => {
 							<a href={`/blog/${post.slug}`}>{post.title}</a>
 						</h2>
 						<p class="post-excerpt">{post.excerpt}</p>
-						<a href={`/blog/${post.slug}`} class="post-read-more">Read More &rarr;</a>
+						<a href={`/blog/${post.slug}`} class="post-read-more">Read More</a>
 					</article>
 				))}
 			</div>
@@ -121,15 +120,15 @@ const formatDate = (iso: string) => {
 	}
 
 	.blog-hero h1 {
-		font-size: clamp(3.8rem, 9vw, 6.5rem);
+		font-size: var(--fs-display);
 		line-height: 0.95;
 		color: var(--navy-deep);
 		margin-bottom: 1.5rem;
 	}
 
 	.blog-hero p {
-		font-size: 1.15rem;
-		line-height: 1.8;
+		font-size: var(--fs-lg);
+		line-height: 1.65;
 		color: var(--text-muted);
 		max-width: 560px;
 	}
@@ -189,8 +188,6 @@ const formatDate = (iso: string) => {
 	.post-card {
 		background: rgba(255, 255, 255, 0.72);
 		border: 1px solid rgba(30, 45, 75, 0.08);
-		box-shadow: 0 12px 32px rgba(30, 45, 75, 0.07);
-		backdrop-filter: blur(10px);
 		padding: 2rem;
 		display: flex;
 		flex-direction: column;
@@ -200,7 +197,6 @@ const formatDate = (iso: string) => {
 
 	.post-card:hover {
 		transform: translateY(-3px);
-		box-shadow: 0 20px 45px rgba(30, 45, 75, 0.12);
 	}
 
 	.post-meta {
@@ -210,15 +206,13 @@ const formatDate = (iso: string) => {
 	}
 
 	.post-category {
-		font-size: 0.6rem;
+		font-size: var(--fs-xs);
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
 		color: var(--accent);
 	}
 
 	.post-date {
-		font-size: 0.7rem;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 	}
 
@@ -238,16 +232,14 @@ const formatDate = (iso: string) => {
 	}
 
 	.post-excerpt {
-		font-size: 0.92rem;
-		line-height: 1.75;
+		font-size: var(--fs-sm);
+		line-height: 1.65;
 		color: var(--text-muted);
 		flex-grow: 1;
 	}
 
 	.post-read-more {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
+		font-size: var(--fs-xs);
 		font-weight: 700;
 		color: var(--accent);
 		margin-top: 0.5rem;
@@ -264,7 +256,7 @@ const formatDate = (iso: string) => {
 		}
 
 		.blog-hero h1 {
-			font-size: 3.4rem;
+			font-size: var(--fs-display);
 		}
 
 		.blog-strip-grid {

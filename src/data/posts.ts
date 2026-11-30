@@ -14,11 +14,12 @@ export interface PostMeta {
 export const posts: PostMeta[] = [
 	{
 		slug: 'fall-winter-saco-old-orchard-beach',
-		title: "Fall & Winter in Saco and Old Orchard Beach: 2026 Guide",
+		title: "Winter in Saco and Old Orchard Beach: 2026–27 Guide",
 		date: '2026-10-08',
+		updated: '2026-11-29',
 		category: 'Seasonal Guide',
-		excerpt: "The parks have closed for the season, but the coast hasn't. Fall foliage at Ferry Beach, the Pumpkin Harvest Festival, Saco's Parade of Lights, and what's still open after Labor Day.",
-		related: ['ferry-beach-state-park', 'things-to-do-saco-maine-outdoors', 'things-to-do-old-orchard-beach'],
+		excerpt: "December holiday events in Saco, Biddeford, Old Orchard Beach and Kennebunkport, winter beach walks and birding, skating and ski day trips, and Maine Restaurant Week, March 1 to 12, 2027.",
+		related: ['ferry-beach-state-park', 'things-to-do-saco-maine-outdoors', 'boston-to-old-orchard-beach'],
 	},
 	{
 		slug: 'old-orchard-beach-summer-2026',
@@ -40,9 +41,9 @@ export const posts: PostMeta[] = [
 	},
 	{
 		slug: 'things-to-do-old-orchard-beach',
-		title: "The Ultimate Guide to Old Orchard Beach, Maine",
+		title: "A Visitor's Guide to Old Orchard Beach, Maine",
 		date: '2026-07-01',
-		updated: '2026-10-08',
+		updated: '2026-11-29',
 		category: 'Destination Guide',
 		excerpt: "Seven miles of beach, a 500-foot wooden pier, and the last traditional beachfront amusement park in New England. Everything to know before your first or tenth visit.",
 		related: ['palace-playland-guide', 'ferry-beach-state-park', 'boston-to-old-orchard-beach'],
@@ -69,7 +70,7 @@ export const posts: PostMeta[] = [
 		slug: 'ferry-beach-state-park',
 		title: "Ferry Beach State Park: Maine's Quiet Beach Near Saco",
 		date: '2026-07-01',
-		updated: '2026-10-08',
+		updated: '2026-11-29',
 		category: 'Nature Guide',
 		excerpt: "Two miles from the hotel, Ferry Beach is one of the most underrated state parks in Maine. Wide sand, rare tupelo trees, and a lot fewer people than Old Orchard.",
 		related: ['things-to-do-saco-maine-outdoors', 'fall-winter-saco-old-orchard-beach', 'things-to-do-old-orchard-beach'],

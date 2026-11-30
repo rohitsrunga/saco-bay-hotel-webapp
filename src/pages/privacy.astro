@@ -8,7 +8,6 @@ import Layout from '../layouts/Layout.astro';
 >
 	<section class="privacy-hero bg-warm">
 		<div class="container privacy-inner">
-			<span class="eyebrow">Saco Bay Hotel</span>
 			<h1>Privacy Policy</h1>
 			<p class="privacy-date">Last updated: April 2026</p>
 
@@ -16,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
 				<p>Saco Bay Hotel operates sacobayhotel.com. This page explains what information we collect when you visit the site and how we use it.</p>
 
 				<h2>Analytics</h2>
-				<p>We use Google Analytics to understand how visitors use this site — which pages are visited, how long people stay, and where traffic comes from. Google Analytics collects data through cookies and assigns an anonymous identifier to each session. We do not have access to personally identifiable information through this tool.</p>
+				<p>We use Google Analytics to understand how visitors use this site: which pages are visited, how long people stay, and where traffic comes from. Google Analytics collects data through cookies and assigns an anonymous identifier to each session. We do not have access to personally identifiable information through this tool.</p>
 				<p>Google Analytics data is processed by Google under their own privacy policy. You can learn more at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. If you'd prefer not to be tracked by Google Analytics, you can install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
 
 				<h2>Cookies</h2>
@@ -51,16 +50,14 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.privacy-inner h1 {
-		font-size: clamp(3rem, 7vw, 5rem);
+		font-size: var(--fs-display);
 		line-height: 1;
 		color: var(--navy-deep);
 		margin-bottom: 0.75rem;
 	}
 
 	.privacy-date {
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.15em;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 		margin-bottom: 3.5rem;
 	}
@@ -72,8 +69,8 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.privacy-body p {
-		font-size: 0.97rem;
-		line-height: 1.85;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		margin-bottom: 1rem;
 	}

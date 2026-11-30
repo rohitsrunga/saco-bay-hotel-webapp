@@ -7,45 +7,42 @@ import suiteImg from '../assets/rooms/suite.jpg';
 
 const rooms = [
 	{
-		eyebrow: 'More Space',
 		title: 'Deluxe King',
 		image: kingImg,
 		alt: 'Deluxe King room at Saco Bay Hotel Saco Maine',
-		specs: ['2 Guests', '1 King Bed'],
+		specs: ['2 guests', '1 king bed', '350 sq ft'],
 		description:
-			'Our largest room, with a king bed, a desk, and enough room to spread out a bit. A good choice if you are staying more than a night or just do not like a cramped room.',
+			'A king bed, a proper desk and 350 square feet. A good choice if you are staying more than a night.',
 		highlights: ['Dedicated desk', 'Keurig coffee maker', 'Fridge & microwave (select rooms)', 'Fast WiFi']
 	},
 	{
-		eyebrow: 'Straightforward Stay',
 		title: 'Deluxe Double Queen',
 		image: queenImg,
 		alt: 'Deluxe Double Queen room at Saco Bay Hotel Saco Maine',
-		specs: ['2–4 Guests', '2 Queen Beds'],
+		specs: ['Up to 4 guests', '2 queen beds'],
 		description:
-			'A double queen room that keeps things simple. It has the same basic amenities as the larger rooms, just in a layout that works well for a quick stay or a small group.',
-		highlights: ['Two queen beds', 'Simple, efficient layout', 'Fast WiFi', 'Keurig coffee maker', 'Fridge & microwave (select rooms)']
+			'Two queen beds and the same desk, Keurig and WiFi as the king rooms. It suits families, friends travelling together or a small group.',
+		highlights: ['Two queen beds', 'Work desk', 'Fast WiFi', 'Keurig coffee maker', 'Fridge & microwave (select rooms)']
 	},
 	{
-		eyebrow: 'Most Room',
 		title: 'Suite King',
 		image: suiteImg,
 		alt: 'Suite King room at Saco Bay Hotel Maine',
-		specs: ['2–4 Guests', '1 King Bed', 'Suite'],
+		specs: ['Up to 4 guests', '1 king bed', 'Living area'],
 		description:
-			'The Suite King gives you the most room to work with. If you want a little breathing room after a long beach day or a long drive up the coast, this is the one.',
-		highlights: ['King bed', 'Full suite layout', 'Fast WiFi', 'Keurig coffee maker', 'Fridge & microwave (select rooms)']
+			'Our largest room type: a king bed plus a living area with a sofa and a dining table. Good for longer stays or when you want space after a beach day.',
+		highlights: ['King bed', 'Sofa and dining table', 'Fast WiFi', 'Keurig coffee maker', 'Fridge & microwave (select rooms)']
 	}
 ];
 ---
 
-<Layout title="Rooms & Suites | Saco Bay Hotel — Saco, Maine" description="Choose from Deluxe King, Double Queen, or Suite King rooms at Saco Bay Hotel. Modern comfort near Old Orchard Beach and the Maine coast.">
+<Layout title="Rooms & Suites | Saco Bay Hotel, Saco, Maine" description="Choose from Deluxe King, Double Queen, or Suite King rooms at Saco Bay Hotel. Modern comfort near Old Orchard Beach and the Maine coast.">
 	<script type="application/ld+json" set:html={JSON.stringify([
 		{
 			"@context": "https://schema.org",
 			"@type": "HotelRoom",
 			"name": "Deluxe King",
-			"description": "Spacious king room with a dedicated desk and Keurig at Saco Bay Hotel in Saco, Maine — minutes from Old Orchard Beach. Fridge and microwave available in select rooms.",
+			"description": "Spacious king room with a dedicated desk and Keurig at Saco Bay Hotel in Saco, Maine, minutes from Old Orchard Beach. Fridge and microwave available in select rooms.",
 			"occupancy": { "@type": "QuantitativeValue", "maxValue": 2 },
 			"bed": { "@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1 },
 			"amenityFeature": [
@@ -59,7 +56,7 @@ const rooms = [
 			"@context": "https://schema.org",
 			"@type": "HotelRoom",
 			"name": "Deluxe Double Queen",
-			"description": "Double queen room with two beds — great for families or groups visiting Old Orchard Beach, Maine.",
+			"description": "Double queen room with two beds, great for families or groups visiting Old Orchard Beach, Maine.",
 			"occupancy": { "@type": "QuantitativeValue", "maxValue": 4 },
 			"bed": { "@type": "BedDetails", "typeOfBed": "Queen", "numberOfBeds": 2 },
 			"amenityFeature": [
@@ -85,18 +82,16 @@ const rooms = [
 	])} />
 	<section class="rooms-hero bg-warm">
 		<div class="container rooms-hero-inner">
-			<span class="eyebrow">Saco Bay Hotel</span>
 			<h1>Rooms & Suites</h1>
-			<p>Three room types, all set up for an easy stay near the beach, downtown Saco, and the rest of the southern Maine coast. Saco Bay Hotel is minutes from Old Orchard Beach, Funtown Splashtown USA, and the southern Maine coast — close to everything whether you are here for the beach or just passing through.</p>
+			<p>Three room types, each with a desk, a Keurig and fast WiFi, and hot breakfast included. Saco Bay Hotel is seven minutes from Old Orchard Beach and five from Funtown Splashtown USA.</p>
 		</div>
 	</section>
 
-	<section class="rooms-overview bg-coastal textured">
+	<section class="rooms-overview bg-coastal">
 		<div class="container">
 			<div class="section-heading">
-				<span class="eyebrow">Choose Your Stay</span>
-				<h2 class="navy-text">Pick What Fits</h2>
-				<p>Every room comes with the same basics: WiFi, Keurig, and a clean place to land at the end of the day. A fridge and microwave are available in select rooms. The main question is how much space you want.</p>
+				<h2 class="navy-text">Three Room Types</h2>
+				<p>Every room has WiFi and a Keurig, and select rooms add a fridge and microwave. The difference is the beds and how much space you get.</p>
 			</div>
 
 			<div class="rooms-editorial-stack">
@@ -107,7 +102,6 @@ const rooms = [
 								<Image src={room.image} alt={room.alt} loading="lazy" width={1200} height={800} />
 							</div>
 							<div class="room-feature-content">
-								<span class="sans-caps">{room.eyebrow}</span>
 								<h3>{room.title}</h3>
 								<div class="room-feature-specs">
 									{room.specs.map((spec) => <span>{spec}</span>)}
@@ -116,7 +110,7 @@ const rooms = [
 								<ul class="room-feature-list">
 									{room.highlights.map((item) => <li>{item}</li>)}
 								</ul>
-								<a href="/book" class="btn-primary">Book This Room</a>
+								<a href="/book" class="btn-primary">Book this room</a>
 							</div>
 						</article>
 					))
@@ -127,7 +121,7 @@ const rooms = [
 
 	<section class="rooms-amenity-note bg-warm">
 		<div class="container rooms-amenity-note-inner">
-			<p>Every room includes <strong>hot breakfast daily</strong>, free on-site parking, fast WiFi, and access to the outdoor pool. <a href="/experience">See everything that's included →</a></p>
+			<p>Every room includes <strong>hot breakfast daily</strong>, free on-site parking, fast WiFi, and access to the outdoor pool. <a href="/experience">See everything that's included</a></p>
 		</div>
 	</section>
 </Layout>
@@ -142,7 +136,7 @@ const rooms = [
 	}
 
 	.rooms-hero h1 {
-		font-size: clamp(3.8rem, 9vw, 6.5rem);
+		font-size: var(--fs-display);
 		line-height: 0.95;
 		color: var(--navy-deep);
 		margin-bottom: 1.5rem;
@@ -150,8 +144,8 @@ const rooms = [
 
 	.rooms-hero p {
 		max-width: 660px;
-		font-size: 1.15rem;
-		line-height: 1.8;
+		font-size: var(--fs-lg);
+		line-height: 1.65;
 		color: var(--text-muted);
 	}
 
@@ -176,8 +170,8 @@ const rooms = [
 	}
 
 	.section-heading p {
-		font-size: 1.05rem;
-		line-height: 1.8;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 	}
 
@@ -194,8 +188,6 @@ const rooms = [
 		align-items: stretch;
 		background: rgba(255, 255, 255, 0.74);
 		border: 1px solid rgba(30, 45, 75, 0.08);
-		box-shadow: 0 20px 45px rgba(30, 45, 75, 0.08);
-		backdrop-filter: blur(10px);
 		overflow: hidden;
 	}
 
@@ -239,16 +231,14 @@ const rooms = [
 		flex-wrap: wrap;
 		gap: 1.1rem;
 		font-family: var(--font-sans);
-		font-size: 0.67rem;
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
+		font-size: var(--fs-xs);
 		color: var(--text-muted);
 		margin-bottom: 1.5rem;
 	}
 
 	.room-feature-content p {
-		font-size: 1rem;
-		line-height: 1.8;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		margin-bottom: 1.5rem;
 		max-width: 34rem;
@@ -270,7 +260,7 @@ const rooms = [
 	}
 
 	.room-feature-list li::before {
-		content: "—";
+		content: "•";
 		position: absolute;
 		left: 0;
 		color: var(--accent);
@@ -282,7 +272,7 @@ const rooms = [
 	}
 
 	.rooms-amenity-note-inner {
-		font-size: 1rem;
+		font-size: var(--fs-base);
 		color: var(--text-muted);
 		line-height: 1.7;
 	}
@@ -321,13 +311,13 @@ const rooms = [
 		}
 
 		.rooms-hero h1 {
-			font-size: 3.4rem;
+			font-size: var(--fs-display);
 		}
 
 		.rooms-hero p,
 		.section-heading p,
 		.room-feature-content p {
-			font-size: 1rem;
+			font-size: var(--fs-base);
 		}
 
 		.room-feature-image img {

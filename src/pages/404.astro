@@ -33,15 +33,15 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.not-found h1 {
-		font-size: clamp(3rem, 7vw, 5rem);
+		font-size: var(--fs-display);
 		line-height: 1;
 		color: var(--navy-deep);
 		margin-bottom: 1.5rem;
 	}
 
 	.not-found p {
-		font-size: 1.1rem;
-		line-height: 1.8;
+		font-size: var(--fs-base);
+		line-height: 1.65;
 		color: var(--text-muted);
 		margin-bottom: 3rem;
 		max-width: 480px;
@@ -55,9 +55,7 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.not-found-links a:not(.btn-primary) {
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.2em;
+		font-size: var(--fs-xs);
 		font-weight: 700;
 		color: var(--navy-deep);
 		transition: color 0.3s ease;
