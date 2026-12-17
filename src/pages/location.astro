@@ -6,20 +6,20 @@ import exteriorImg from '../assets/property/entrance-porte-cochere.jpg';
 import lobbyImg from '../assets/property/lobby-fireplace.jpg';
 
 const nearby = [
-	{ name: 'Old Orchard Beach Pier & Boardwalk', distance: '3 mi', time: '7 min', category: 'Beach' },
-	{ name: 'Palace Playland Amusement Park', distance: '3 mi', time: '7 min', category: 'Family' },
-	{ name: 'Funtown Splashtown USA', distance: '1.5 mi', time: '5 min', category: 'Family' },
-	{ name: 'Aquaboggan Water Park', distance: '1 mi', time: '4 min', category: 'Family' },
-	{ name: 'Ferry Beach State Park', distance: '2 mi', time: '6 min', category: 'Nature' },
+	{ name: 'Old Orchard Beach Pier & Boardwalk', distance: 'About 5.5 mi', time: '', category: 'Beach' },
+	{ name: 'Palace Playland Amusement Park', distance: 'About 5.3 mi', time: '', category: 'Family' },
+	{ name: 'Funtown Splashtown USA', distance: 'About 1.8 mi', time: '', category: 'Family' },
+	{ name: 'Aquaboggan Water Park', distance: 'About 4.6 mi', time: '', category: 'Family' },
+	{ name: 'Ferry Beach State Park', distance: 'About 5.2 mi', time: '', category: 'Nature' },
 	{ name: 'Camp Ellis Beach', distance: '4 mi', time: '9 min', category: 'Beach' },
 	{ name: 'Scarborough Beach State Park', distance: '8 mi', time: '15 min', category: 'Beach' },
-	{ name: 'Scarborough Marsh', distance: '7 mi', time: '12 min', category: 'Nature' },
+	{ name: 'Scarborough Marsh', distance: 'About 7.1 mi', time: '', category: 'Nature' },
 	{ name: 'East Point Sanctuary (Biddeford Pool)', distance: '8 mi', time: '15 min', category: 'Nature' },
 	{ name: 'Downtown Biddeford', distance: '4 mi', time: '10 min', category: 'Dining' },
-	{ name: 'University of New England', distance: '4 mi', time: '8 min', category: 'Campus' },
+	{ name: 'University of New England', distance: 'About 6.2 mi', time: '', category: 'Campus' },
 	{ name: 'Portland International Jetport (PWM)', distance: '18 mi', time: '25 min', category: 'Transport' },
 	{ name: 'Portland Old Port', distance: '20 mi', time: '28 min', category: 'City' },
-	{ name: 'Portland Head Light', distance: '22 mi', time: '30 min', category: 'Landmark' },
+	{ name: 'Portland Head Light', distance: 'About 18.9 mi', time: '', category: 'Landmark' },
 	{ name: 'Kennebunkport', distance: '20 mi', time: '28 min', category: 'Town' },
 ];
 
@@ -154,7 +154,7 @@ const categoryColors: Record<string, string> = {
 							<span class="drive-detail">~42 mi · 50 min</span>
 						</div>
 					</div>
-					<p class="parking-note">Free on-site parking for all guests. No pass required.</p>
+					<p class="parking-note">Free on-site parking during your stay.</p>
 				</div>
 			</div>
 		</div>
@@ -177,7 +177,7 @@ const categoryColors: Record<string, string> = {
 						<div class="nearby-meta">
 							<span class="nearby-dist">{place.distance}</span>
 							<span class="nearby-sep">·</span>
-							<span class="nearby-time">{place.time}</span>
+							{place.time && <span class="nearby-time">{place.time}</span>}
 						</div>
 					</div>
 				))}
@@ -217,8 +217,8 @@ const categoryColors: Record<string, string> = {
 				</div>
 			</div>
 			<div class="property-content">
-				<h2 class="navy-text">Three Miles Inland from Old Orchard</h2>
-				<p>The hotel sits three miles inland from Old Orchard Beach. The pier is a seven-minute drive, and at night you are away from the summer crowd on the strip.</p>
+				<h2 class="navy-text">Near Old Orchard Beach</h2>
+				<p>Stay in Saco just off I-95 Exit 35, a short drive from the Old Orchard Beach Pier and boardwalk.</p>
 				<p>Parking is free and on site, and hot breakfast is included every morning, whether you spent the day at Palace Playland or on the drive up from Boston.</p>
 				<div class="property-facts">
 					<div class="fact">

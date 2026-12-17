@@ -1,209 +1,402 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const categories = [
-	{
-		id: 'beach',
-		eyebrow: 'Sand & Water',
-		title: 'Beaches',
-		bg: 'bg-coastal',
-		items: [
-			{
-				name: 'Old Orchard Beach',
-				distance: '3 mi · 7 min',
-				description: 'Seven miles of wide sandy beach on the Gulf of Maine, the busiest and most famous beach on the Maine coast. The boardwalk runs parallel to the shore, lined with seafood shacks, arcades, and the 500-foot wooden pier that stretches into the Atlantic. Water temperatures peak in July and August, reaching the low-to-mid 60s°F.',
-				link: 'https://www.oldorchardbeachmaine.com',
-				linkText: 'oldorchardbeachmaine.com',
-				note: 'Parking lots fill early on summer weekends. Arrive before 9 AM or after 4 PM.',
-				blogLink: '/blog/things-to-do-old-orchard-beach',
-				blogLinkText: 'Read our Old Orchard Beach guide',
-			},
-			{
-				name: 'Ferry Beach State Park',
-				distance: '2 mi · 6 min',
-				description: 'A quieter alternative to Old Orchard. Ferry Beach is a Maine state park with a broad sandy beach, a shaded picnic area, and a nature trail through a rare stand of tupelo trees, one of the northernmost tupelo groves in New England. Lifeguards are on duty during summer season. Day-use fee applies.',
-				link: 'https://www.maine.gov/cgi-bin/online/doc/parksearch/details.pl?park_id=8',
-				linkText: 'maine.gov · Ferry Beach',
-				note: 'Dogs are allowed on-leash in the park. The tupelo trail is worth the extra 20 minutes.',
-				blogLink: '/blog/ferry-beach-state-park',
-				blogLinkText: 'Read our Ferry Beach guide',
-			},
-			{
-				name: 'Camp Ellis Beach',
-				distance: '4 mi · 9 min',
-				description: 'A low-key residential beach at the mouth of the Saco River, with a long granite jetty you can walk out on for views of the bay. Smaller and less crowded than OOB. Good for fishing off the jetty or watching boats come in and out of the river mouth.',
-				link: null,
-				linkText: null,
-				note: 'Limited parking: street parking only. Better for a walk than a full beach day.',
-			},
-			{
-				name: 'Scarborough Beach State Park',
-				distance: '8 mi · 15 min',
-				description: 'One of Maine\'s most popular state parks, a wide, well-maintained ocean beach with lifeguards, restrooms, and a snack bar. More family-oriented and slightly less chaotic than Old Orchard. The parking lot can fill by mid-morning on weekends.',
-				link: 'https://www.maine.gov/cgi-bin/online/doc/parksearch/details.pl?park_id=28',
-				linkText: 'maine.gov · Scarborough Beach',
-				note: 'Day-use fee for out-of-state vehicles. Maine residents free.',
-			},
-		]
-	},
-	{
-		id: 'family',
-		eyebrow: 'Rides & Waterparks',
-		title: 'Amusement Parks',
-		bg: 'bg-warm',
-		items: [
-			{
-				name: 'Palace Playland',
-				distance: '3 mi · 7 min',
-				description: 'The only remaining traditional oceanfront amusement park on the entire New England coast. Palace Playland sits right on the Old Orchard Beach boardwalk and has been operating since 1902. It features over 25 rides including the Giant Ferris Wheel, the Galaxi steel roller coaster, a log flume, go-karts, and a full arcade. Pay-per-ride or unlimited wristband options available. Open Memorial Day weekend through Labor Day.',
-				link: 'https://www.palaceplayland.com',
-				linkText: 'palaceplayland.com',
-				note: 'Wristbands are better value if you plan to ride more than 4–5 rides. Buy online to save on price.',
-				blogLink: '/blog/palace-playland-guide',
-				blogLinkText: 'Read our Palace Playland guide',
-			},
-			{
-				name: 'Funtown Splashtown USA',
-				distance: '1.5 mi · 5 min',
-				description: 'Maine\'s largest amusement and water park, two parks combined. The amusement side features Excalibur, a classic wooden roller coaster, plus the Astrosphere (enclosed spinning ride), Thunder Falls log flume, and Dragon\'s Descent freefall tower. The Splashtown water park next door adds wave pools, tube slides, and a lazy river. One of the closest major theme parks to Saco Bay Hotel.',
-				link: 'https://funtownsplashtownusa.com',
-				linkText: 'funtownsplashtownusa.com',
-				note: 'Combo tickets for both parks offer the best value. Arrive early; lines for the wooden coaster get long by noon.',
-				blogLink: '/blog/funtown-splashtown-guide',
-				blogLinkText: 'Read our Funtown Splashtown guide',
-			},
-			{
-				name: 'Aquaboggan Water Park',
-				distance: '1 mi · 4 min',
-				description: 'A classic New England water park on Route 1 in Saco, open since 1982. Slides, a wave pool, and go-karts in a no-frills, family-friendly format. Smaller and more relaxed than Splashtown, a good option for younger kids or a shorter half-day visit.',
-				link: 'https://www.aquaboggan.com',
-				linkText: 'aquaboggan.com',
-				note: 'Open late June through Labor Day. Admission is pay-per-ride or daily pass.',
-			},
-		]
-	},
-	{
-		id: 'nature',
-		eyebrow: 'Trails & Wildlife',
-		title: 'Nature & Outdoors',
-		bg: 'bg-coastal',
-		items: [
-			{
-				name: 'Scarborough Marsh',
-				distance: '7 mi · 12 min',
-				description: 'The largest salt marsh in Maine, over 3,000 acres of tidal marsh, mudflats, and upland habitat managed by Maine Audubon. The marsh is a critical stopover for migratory shorebirds and a nesting ground for dozens of species. Canoe and kayak rentals are available at the Maine Audubon nature center. The Marsh Trail is a short flat walk through the edge of the marsh.',
-				link: 'https://www.maineaudubon.org/visit/scarborough-marsh/',
-				linkText: 'Maine Audubon · Scarborough Marsh',
-				note: 'Canoe rentals available mid-June through Labor Day. No reservations; first come, first served.',
-				blogLink: '/blog/things-to-do-saco-maine-outdoors',
-				blogLinkText: 'Read our outdoor guide',
-			},
-			{
-				name: 'East Point Sanctuary (Biddeford Pool)',
-				distance: '8 mi · 15 min',
-				description: 'A Maine Audubon wildlife sanctuary at the tip of Biddeford Pool, one of the best birdwatching spots on the southern Maine coast. The short trail loops around the point with views of Wood Island Lighthouse across the mouth of the Saco River. During spring and fall migration, the point can have exceptional shorebird and warbler concentrations.',
-				link: 'https://maineaudubon.org/visit/east-point/',
-				linkText: 'Maine Audubon · East Point',
-				note: 'Free and open year-round. Best birding in early morning during May and August–September.',
-				blogLink: '/blog/fall-winter-saco-old-orchard-beach',
-				blogLinkText: 'Read our winter guide',
-			},
-			{
-				name: 'Saco River Canoe & Kayak',
-				distance: '3 mi · 7 min',
-				description: 'The Saco River is one of the best canoe and kayak rivers in New England: wide, mostly flat, and passing through forests and farmland with minimal boat traffic in the upper sections. Multiple outfitters operate day trips and multi-day trips with shuttle service. The river runs from the White Mountains of New Hampshire all the way to Saco Bay.',
-				link: 'https://www.sacoriveroutdoors.com',
-				linkText: 'Saco River Outdoors',
-				note: 'Book ahead on summer weekends. Day trips from Limington to Saco are the most popular run.',
-			},
-			{
-				name: 'Rachel Carson National Wildlife Refuge',
-				distance: '12 mi · 20 min',
-				description: 'A coastal refuge spanning 50 miles of Maine coastline, protecting salt marshes, estuaries, and upland habitat. The headquarters trail near Wells is a 1-mile loop through salt marsh and forest: accessible, scenic, and free. Good for birding and quiet walks away from the beach crowds.',
-				link: 'https://www.fws.gov/refuge/rachel-carson',
-				linkText: 'USFWS · Rachel Carson Refuge',
-				note: 'Free admission. The Carson Trail (headquarters unit, Wells ME) is the most accessible trailhead.',
-			},
-		]
-	},
-	{
-		id: 'daytrips',
-		eyebrow: 'Worth the Drive',
-		title: 'Day Trips',
-		bg: 'bg-warm',
-		items: [
-			{
-				name: 'Portland',
-				distance: '20 mi · 28 min',
-				description: 'Maine\'s largest city punches well above its size. The Old Port district has some of the best restaurants in New England; James Beard Award nominees and winners have made Portland a serious food destination. The waterfront, the Commercial Street lobster shacks, the Portland Head Light, and the Art Museum are all worth a morning or afternoon. Catch a ferry to the Calendar Islands from the Casco Bay Lines terminal.',
-				link: 'https://www.visitportland.com',
-				linkText: 'visitportland.com',
-				note: 'Portland Head Light is in Cape Elizabeth, 10 minutes from downtown Portland. Do not skip it.',
-			},
-			{
-				name: 'Kennebunkport',
-				distance: '20 mi · 28 min',
-				description: 'The classic Maine coastal village: Dock Square with its galleries and shops, the Colony Beach, and the rocky shoreline of Ocean Avenue. The Kennebunks are quieter and more upscale than OOB, with excellent restaurants and a slower pace. Good for a morning drive south; the drive itself along Route 9 through the salt marshes is scenic.',
-				link: 'https://gokennebunks.com',
-				linkText: 'gokennebunks.com',
-				note: 'Summer parking in Kennebunkport is limited. Arrive early or take the trolley from a satellite lot.',
-			},
-			{
-				name: 'Portland Head Light',
-				distance: '22 mi · 30 min',
-				description: 'One of the most photographed lighthouses in the United States, commissioned by George Washington in 1791, it sits at the entrance to Portland Harbor on a dramatic rocky headland. Fort Williams Park surrounds it and is free to enter. The views of Casco Bay from the point are among the best on the Maine coast.',
-				link: 'https://www.portlandheadlight.com',
-				linkText: 'portlandheadlight.com',
-				note: 'The museum inside the lighthouse keeper\'s quarters is worth visiting. Small admission fee.',
-			},
-			{
-				name: 'Ogunquit',
-				distance: '18 mi · 25 min',
-				description: 'Ogunquit\'s Perkins Cove and the Marginal Way coastal footpath make it one of the most scenic short detours in southern Maine. The Marginal Way is a 1.25-mile path cut into the rocky cliffs above the ocean, with views of the open Atlantic on one side and beach houses on the other. Perkins Cove has good lobster shacks and galleries.',
-				link: 'https://www.ogunquit.org',
-				linkText: 'ogunquit.org',
-				note: 'The Marginal Way is a 1.25-mile footpath: flat, paved, and accessible. Free.',
-			},
-		]
-	},
-	{
-		id: 'dining',
-		eyebrow: 'Where to Eat',
-		title: 'Dining Nearby',
-		bg: 'bg-mist',
-		items: [
-			{
-				name: 'Downtown Biddeford',
-				distance: '4 mi · 10 min',
-				description: 'The former mill town of Biddeford has some of the most interesting independent restaurants on the southern Maine coast, from the Palace Diner (a classic pre-WWII diner car, James Beard semifinalist) to Roustabout (wood-fired New American). Worth a dinner reservation.',
-				link: 'https://heartofbiddeford.org/',
-				linkText: 'heartofbiddeford.org',
-				note: 'Make reservations for Palace Diner; it is tiny and fills up fast.',
-			},
-			{
-				name: 'Old Orchard Beach Pier',
-				distance: '3 mi · 7 min',
-				description: 'The 500-foot pier at Old Orchard Beach has been the social center of the town since the 1800s. Today it is lined with seafood restaurants, pizza, and the famous OOB pier fries, a tradition for anyone who has been coming to this beach since childhood. The views from the end of the pier at sunset are worth the walk.',
-				link: 'https://www.oldorchardbeachmaine.com/pier',
-				linkText: 'OOB Pier',
-				note: 'Pier fries with vinegar are the thing to order. Every first-timer should have them.',
-			},
-			{
-				name: 'Camp Ellis (Saco)',
-				distance: '4 mi · 9 min',
-				description: 'A small cluster of seafood restaurants and fish markets at the mouth of the Saco River, the kind of place where you eat lobster at a picnic table while watching lobster boats come in. Simpler and less touristy than the OOB boardwalk.',
-				link: null,
-				linkText: null,
-				note: 'Best for a casual lunch. Very few tables; arrive early or be patient.',
-			},
-		]
-	},
+type Activity = {
+  name: string;
+  distance: string;
+  description: string;
+  link: string;
+  linkText: string;
+  note: string;
+  map: string;
+  blogLink?: string;
+  blogLinkText?: string;
+};
+
+const categories: { id: string; title: string; bg: string; items: Activity[] }[] = [
+  {
+    "id": "beach",
+    "title": "Beaches & Coast",
+    "bg": "bg-coastal",
+    "items": [
+      {
+        "name": "Old Orchard Beach Pier & Boardwalk",
+        "distance": "About 5.5 mi",
+        "description": "Take a beach walk, explore the boardwalk, or head toward the pier for food and games when they are open.",
+        "link": "https://www.oldorchardbeachmaine.com/",
+        "linkText": "Explore Old Orchard Beach",
+        "note": "In the off-season, check individual pier and boardwalk businesses before heading out. Follow posted parking rules.",
+        "map": "Old Orchard Beach Pier, Old Orchard Beach, ME",
+        "blogLink": "/blog/things-to-do-old-orchard-beach",
+        "blogLinkText": "Read our beach guide"
+      },
+      {
+        "name": "Ferry Beach State Park",
+        "distance": "About 5.2 mi",
+        "description": "A sandy stretch of coast in Saco with picnic areas and a trail through a tupelo grove.",
+        "link": "https://www.maine.gov/dacf/parks/water_activities/ferry-beach-conditions.shtml",
+        "linkText": "Check park conditions",
+        "note": "Day-use fees and seasonal services vary. Check park access and pet rules before visiting.",
+        "map": "Ferry Beach State Park, 95 Bay View Road, Saco, ME",
+        "blogLink": "/blog/ferry-beach-state-park",
+        "blogLinkText": "Read our Ferry Beach guide"
+      },
+      {
+        "name": "Camp Ellis Harbor",
+        "distance": "Saco",
+        "description": "See where the Saco River meets the bay in a small harbor village.",
+        "link": "https://www1.maine.gov/moca/sites/maine.gov.moca/files/maine-coastal-public-access-guide-4biddeford-old-orchard-beach_may2026.pdf",
+        "linkText": "See Maine’s public access guide",
+        "note": "Use posted public access and parking. Stay on shore when surf is rough.",
+        "map": "Camp Ellis, Saco, ME"
+      },
+      {
+        "name": "Scarborough Beach State Park",
+        "distance": "Scarborough",
+        "description": "A long ocean beach for a shoreline walk. Summer and winter amenities differ.",
+        "link": "https://www.scarboroughbeachstatepark.com/",
+        "linkText": "Check access and hours",
+        "note": "Check the park’s current parking, fees and lifeguard coverage before you go.",
+        "map": "Scarborough Beach State Park, Scarborough, ME"
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "title": "Amusement Parks",
+    "bg": "bg-warm",
+    "items": [
+      {
+        "name": "Funtown Splashtown USA",
+        "distance": "About 1.8 mi",
+        "description": "A seasonal ride park and water park on Route 1 in Saco, with rides, slides and splash areas.",
+        "link": "https://funtownsplashtownusa.com/",
+        "linkText": "Check the park calendar",
+        "note": "Check the schedule for both parks before buying tickets.",
+        "map": "Funtown Splashtown USA, 774 Portland Road, Saco, ME",
+        "blogLink": "/blog/funtown-splashtown-guide",
+        "blogLinkText": "Read our Funtown guide"
+      },
+      {
+        "name": "Palace Playland",
+        "distance": "About 5.3 mi",
+        "description": "Beachfront rides and an arcade next to the Old Orchard Beach boardwalk.",
+        "link": "https://www.palaceplayland.com/park-hours/",
+        "linkText": "Check ride and arcade hours",
+        "note": "The rides and arcade have separate schedules. Check both for your dates.",
+        "map": "Palace Playland, Old Orchard Beach, ME",
+        "blogLink": "/blog/palace-playland-guide",
+        "blogLinkText": "Read our Palace Playland guide"
+      },
+      {
+        "name": "Aquaboggan Water Park",
+        "distance": "About 4.6 mi",
+        "description": "A seasonal Saco water park with slides, a wave pool and mini golf.",
+        "link": "https://aquaboggan.com/",
+        "linkText": "Check the park schedule",
+        "note": "Check opening dates and ride height requirements before you visit.",
+        "map": "Aquaboggan Water Park, 980 Portland Road, Saco, ME"
+      }
+    ]
+  },
+  {
+    "id": "indoor",
+    "title": "Rainy-Day & Winter Ideas",
+    "bg": "bg-mist",
+    "items": [
+      {
+        "name": "Dyer Library & Saco Museum",
+        "distance": "About 1.8 mi",
+        "description": "See local history and art exhibits on Main Street in downtown Saco.",
+        "link": "https://sacomuseum.org/hours/",
+        "linkText": "Check museum hours",
+        "note": "The library and museum keep different hours. Check museum hours and holiday closures.",
+        "map": "Saco Museum, 371 Main Street, Saco, ME"
+      },
+      {
+        "name": "City Theater",
+        "distance": "About 2.5 mi",
+        "description": "A historic downtown Biddeford theater with plays, musicals and other performances.",
+        "link": "https://citytheater.org/",
+        "linkText": "See the show calendar",
+        "note": "Check show dates and tickets before your trip.",
+        "map": "City Theater, 205 Main Street, Biddeford, ME"
+      }
+    ]
+  },
+  {
+    "id": "nature",
+    "title": "Nature & Trails",
+    "bg": "bg-coastal",
+    "items": [
+      {
+        "name": "Scarborough Marsh Audubon Center",
+        "distance": "About 7.1 mi",
+        "description": "Look for shorebirds along the salt marsh trail. The visitor center offers canoe and kayak rentals in season.",
+        "link": "https://maineaudubon.org/visit/scarborough-marsh/",
+        "linkText": "Check trails and rentals",
+        "note": "The visitor center and rentals are seasonal. Check conditions and availability before planning to paddle.",
+        "map": "Scarborough Marsh Audubon Center, 92 Pine Point Road, Scarborough, ME",
+        "blogLink": "/blog/things-to-do-saco-maine-outdoors",
+        "blogLinkText": "Read our outdoor guide"
+      },
+      {
+        "name": "East Point Audubon Sanctuary",
+        "distance": "Biddeford Pool",
+        "description": "A short coastal trail with views of Wood Island Lighthouse and opportunities for seabird watching.",
+        "link": "https://maineaudubon.org/visit/east-point/",
+        "linkText": "Check trail conditions",
+        "note": "Daylight access and limited roadside parking. Check trail closures and sanctuary rules.",
+        "map": "East Point Audubon Sanctuary, Biddeford Pool, ME"
+      },
+      {
+        "name": "Biddeford RiverWalk",
+        "distance": "Downtown Biddeford",
+        "description": "See the old mill district and the Saco River from a short walking route through downtown.",
+        "link": "https://www.biddefordmaine.org/5589/Explore-Downtown-Biddeford",
+        "linkText": "Explore the RiverWalk",
+        "note": "Pair the walk with coffee or lunch downtown.",
+        "map": "Biddeford RiverWalk, Biddeford, ME"
+      },
+      {
+        "name": "Rachel Carson National Wildlife Refuge",
+        "distance": "Wells",
+        "description": "Follow the Carson Trail through woods and salt marsh viewpoints at the refuge headquarters.",
+        "link": "https://www.fws.gov/refuge/rachel-carson",
+        "linkText": "Check refuge access",
+        "note": "Start at the Wells headquarters and check the refuge’s latest visitor notices.",
+        "map": "Rachel Carson National Wildlife Refuge Headquarters, Wells, ME"
+      }
+    ]
+  },
+  {
+    "id": "daytrips",
+    "title": "Day Trips",
+    "bg": "bg-warm",
+    "items": [
+      {
+        "name": "Portland Old Port",
+        "distance": "Portland",
+        "description": "Spend an afternoon by the waterfront, browse the Old Port shops, or make time for an art museum or ferry ride.",
+        "link": "https://www.visitportland.com/",
+        "linkText": "Plan a Portland visit",
+        "note": "Check museum hours and ferry schedules for your dates.",
+        "map": "Old Port, Portland, ME"
+      },
+      {
+        "name": "Portland Head Light & Fort Williams Park",
+        "distance": "About 18.9 mi",
+        "description": "Walk the park grounds in Cape Elizabeth for lighthouse and harbor views.",
+        "link": "https://portlandheadlight.com/contact/",
+        "linkText": "Check park hours and parking",
+        "note": "Park grounds are open year-round. The museum is seasonal, and some parking lots are metered.",
+        "map": "Fort Williams Park, Cape Elizabeth, ME"
+      },
+      {
+        "name": "Kennebunkport",
+        "distance": "Kennebunkport",
+        "description": "Browse Dock Square and take a drive along Ocean Avenue for coastal views.",
+        "link": "https://gokennebunks.com/",
+        "linkText": "Explore the Kennebunks",
+        "note": "Look up parking and seasonal business hours before you go.",
+        "map": "Dock Square, Kennebunkport, ME"
+      },
+      {
+        "name": "Ogunquit & Marginal Way",
+        "distance": "Ogunquit",
+        "description": "Take the paved coastal path from Shore Road toward Perkins Cove for ocean views.",
+        "link": "https://ogunquit.gov/532/Places-to-visit-in-Town",
+        "linkText": "See town visitor information",
+        "note": "Check the town’s notices for conditions and temporary closures.",
+        "map": "Marginal Way, Ogunquit, ME"
+      }
+    ]
+  },
+  {
+    "id": "dining",
+    "title": "Dining Nearby",
+    "bg": "bg-mist",
+    "items": [
+      {
+        "name": "Downtown Saco",
+        "distance": "Saco",
+        "description": "Stop for coffee, lunch or dinner along Main Street.",
+        "link": "https://sacomainstreet.org/",
+        "linkText": "Explore downtown Saco",
+        "note": "Check the restaurant’s hours, especially midweek and in winter.",
+        "map": "Main Street, Saco, ME"
+      },
+      {
+        "name": "Downtown Biddeford",
+        "distance": "Biddeford",
+        "description": "Find cafés and independent restaurants near Main Street and the mill district.",
+        "link": "https://heartofbiddeford.org/",
+        "linkText": "Explore downtown Biddeford",
+        "note": "Check individual hours and whether reservations are offered.",
+        "map": "Main Street, Biddeford, ME"
+      },
+      {
+        "name": "Palace Diner",
+        "distance": "About 2.5 mi",
+        "description": "A small diner in a historic railcar serving breakfast and lunch in downtown Biddeford.",
+        "link": "https://www.palacedinerme.com/faq",
+        "linkText": "Check diner hours and policies",
+        "note": "The diner is walk-in only. Check the FAQ for current hours and payment details.",
+        "map": "Palace Diner, 18 Franklin Street, Biddeford, ME"
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "Sports & Tournaments",
+    "bg": "bg-coastal",
+    "items": [
+      {
+        "name": "Sofive Saco (XL Sports World)",
+        "distance": "Saco",
+        "description": "Indoor soccer fields and basketball courts on North Street.",
+        "link": "https://www.sofive.com/locations/saco",
+        "linkText": "See leagues and rentals",
+        "note": "Confirm your court or field and arrival time with the organizer.",
+        "map": "Sofive Saco, 400 North Street, Saco, ME"
+      },
+      {
+        "name": "Biddeford Ice Arena",
+        "distance": "Biddeford",
+        "description": "An indoor rink for hockey games, tournaments and skating.",
+        "link": "https://biddefordarena.com/",
+        "linkText": "Check rink information",
+        "note": "Check the organizer’s schedule for game times and team lodging instructions.",
+        "map": "Biddeford Ice Arena, 14 Pomerleau Street, Biddeford, ME"
+      },
+      {
+        "name": "Harold Alfond Forum at UNE",
+        "distance": "Biddeford",
+        "description": "The University of New England’s Biddeford venue for ice hockey, basketball and volleyball.",
+        "link": "https://athletics.une.edu/facilities/harold-alfond-forum/24",
+        "linkText": "See venue information",
+        "note": "Use the event schedule to confirm which campus venue is hosting.",
+        "map": "Harold Alfond Forum, University of New England, Biddeford, ME"
+      },
+      {
+        "name": "The Ballpark",
+        "distance": "Old Orchard Beach",
+        "description": "A baseball stadium at the Old Orchard Beach Recreation Complex.",
+        "link": "https://oldorchardbeachme.myrec.com/info/facilities/area_info.aspx?AreaID=14701&FacilityID=14697",
+        "linkText": "See field information",
+        "note": "Confirm the field, parking and game times with your tournament organizer.",
+        "map": "The Ballpark, 7 Ball Park Way, Old Orchard Beach, ME"
+      },
+      {
+        "name": "Waterhouse Field",
+        "distance": "Biddeford",
+        "description": "A turf stadium used for Biddeford school athletics.",
+        "link": "https://www.biddefordschools.me/page/waterhouse-field-ongoing-orders-accepted-for-an-engraved-paver",
+        "linkText": "See field information",
+        "note": "Follow your team’s instructions for the correct entrance and parking.",
+        "map": "Waterhouse Field, Biddeford, ME"
+      },
+      {
+        "name": "Dunegrass Golf Club",
+        "distance": "Old Orchard Beach",
+        "description": "An 18-hole golf course in Old Orchard Beach.",
+        "link": "https://www.dunegrass.com/",
+        "linkText": "Check tee times",
+        "note": "Check course conditions and tee-time availability before you go.",
+        "map": "Dunegrass Golf Club, 200 Wild Dunes Way, Old Orchard Beach, ME"
+      },
+      {
+        "name": "Portland Sea Dogs at Hadlock Field",
+        "distance": "Portland",
+        "description": "Catch a Minor League Baseball game at Hadlock Field.",
+        "link": "https://www.milb.com/portland/ballpark/hadlockfield",
+        "linkText": "See the ballpark guide",
+        "note": "Check the home schedule and parking options before heading to Portland.",
+        "map": "Hadlock Field, Portland, ME"
+      },
+      {
+        "name": "Maine Mariners at Cross Insurance Arena",
+        "distance": "Portland",
+        "description": "Watch the Maine Mariners play a home hockey game in downtown Portland.",
+        "link": "https://mainemariners.com/",
+        "linkText": "Check the Mariners schedule",
+        "note": "Check ticket availability and the arena’s entry rules.",
+        "map": "Cross Insurance Arena, Portland, ME"
+      },
+      {
+        "name": "Maine Celtics at the Portland Expo",
+        "distance": "Portland",
+        "description": "Watch a Maine Celtics NBA G League basketball game at the Portland Expo.",
+        "link": "https://maine.gleague.nba.com/news/directions-to-the-portland-expo",
+        "linkText": "See Expo directions",
+        "note": "Check the home schedule before buying tickets.",
+        "map": "Portland Exposition Building, Portland, ME"
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "title": "Here for Work?",
+    "bg": "bg-mist",
+    "items": [
+      {
+        "name": "Saco Industrial Park",
+        "distance": "Saco",
+        "description": "A practical reference point for contractors and work crews visiting Saco’s industrial area.",
+        "link": "https://cms1files.revize.com/sacome/Comp%20Plan/City%20of%20Saco%202018%20Comp%20Plan%20Downtown%20Update%20FINAL%204.9.18.pdf#page=182",
+        "linkText": "See the city’s area overview",
+        "note": "Use your employer’s exact site address for the last leg of the drive.",
+        "map": "Saco Industrial Park, Saco, ME"
+      },
+      {
+        "name": "MaineHealth Maine Medical Center Biddeford",
+        "distance": "Biddeford",
+        "description": "The Biddeford hospital campus on Medical Center Drive, for visiting staff and families.",
+        "link": "https://www.mainehealth.org/locations/mainehealth-maine-medical-center/mainehealth-maine-medical-center-biddeford",
+        "linkText": "See hospital information",
+        "note": "Confirm the building or department before setting out.",
+        "map": "MaineHealth Maine Medical Center Biddeford, 1 Medical Center Drive, Biddeford, ME"
+      },
+      {
+        "name": "University of New England, Biddeford Campus",
+        "distance": "Biddeford",
+        "description": "The UNE campus on Hills Beach Road, for campus visits, meetings and events.",
+        "link": "https://www.une.edu/admissions/undergrad/visit-une/directions-campus",
+        "linkText": "See campus directions",
+        "note": "Check visitor parking and your building location with the university.",
+        "map": "University of New England, 11 Hills Beach Road, Biddeford, ME"
+      }
+    ]
+  }
 ];
+
+const stayInquiries: Record<string, { description: string; label: string; subject: string }> = {
+  sports: {
+    description: 'Traveling with a team? Send us your event dates, room count and venue.',
+    label: 'Ask About Team Stays',
+    subject: 'Team stay inquiry at Saco Bay Hotel'
+  },
+  business: {
+    description: 'Planning a project or group visit? Send us your dates and room count.',
+    label: 'Ask About Crew or Group Stays',
+    subject: 'Crew or group stay inquiry at Saco Bay Hotel'
+  }
+};
+
+const directionsFromHotel = (destination: string) => {
+  const params = new URLSearchParams({
+    api: '1',
+    origin: 'Saco Bay Hotel, 352 North Street, Saco, ME',
+    destination,
+    travelmode: 'driving'
+  });
+  return `https://www.google.com/maps/dir/?${params}`;
+};
 ---
 
 <Layout
 	title="Things to Do in Saco & Old Orchard Beach | Saco Bay Hotel"
-	description="The best beaches, amusement parks, nature trails, day trips, and dining in Saco and Old Orchard Beach, your guide to southern Maine from Saco Bay Hotel."
+	description="Plan a stay near Old Orchard Beach with beaches, seasonal amusement parks, coastal trails, sports venues, and local dining. Find directions for work and campus visits near Saco Bay Hotel."
 >
 	<script type="application/ld+json" set:html={JSON.stringify({
 		"@context": "https://schema.org",
@@ -217,7 +410,7 @@ const categories = [
 		"@context": "https://schema.org",
 		"@type": "ItemList",
 		"name": "Things to Do in Saco & Old Orchard Beach",
-		"description": "Top beaches, amusement parks, nature areas, day trips, and dining near Saco Bay Hotel in Saco, Maine.",
+		"description": "Beaches, seasonal attractions, museums, trails, dining, sports venues, and local destinations for work trips near Saco Bay Hotel.",
 		"itemListElement": categories.flatMap((cat, catIndex) =>
 			cat.items.map((item, itemIndex) => ({
 				"@type": "ListItem",
@@ -231,17 +424,22 @@ const categories = [
 	<section class="ttd-hero bg-warm">
 		<div class="container ttd-hero-inner">
 			<h1>Things to Do in Saco & Old Orchard Beach</h1>
-			<p>Beaches, parks, trails, day trips and restaurants from Saco to Portland, each with its drive time from the hotel and a practical tip.</p>
+			<p>Find a beach walk, a summer ride park, or something to do indoors near Saco Bay Hotel. Each stop has directions from the hotel and a link to check hours or access.</p>
+		<div class="ttd-quick-picks">
+				<a href="#beach">Head for the coast</a>
+				<a href="#family">Plan a summer family day</a>
+				<a href="#indoor">Find a rainy-day or winter outing</a>
+				<a href="#sports">Find a sports venue</a>
+				<a href="#business">Plan a work trip</a>
+			</div>
 		</div>
 	</section>
 
 	<nav class="category-nav bg-navy" aria-label="Activity categories">
 		<div class="container category-nav-inner">
-			<a href="#beach" class="cat-link">Beaches</a>
-			<a href="#family" class="cat-link">Amusement Parks</a>
-			<a href="#nature" class="cat-link">Nature</a>
-			<a href="#daytrips" class="cat-link">Day Trips</a>
-			<a href="#dining" class="cat-link">Dining</a>
+			{categories.map((category) => (
+				<a href={`#${category.id}`} class="cat-link">{category.title}</a>
+			))}
 		</div>
 	</nav>
 
@@ -264,11 +462,14 @@ const categories = [
 									<span class="ttd-note-label">Tip:</span> {item.note}
 								</p>
 							)}
-							{item.link && (
-								<a href={item.link} target="_blank" rel="noopener" class="ttd-ext-link">
-									{item.linkText} ↗
-								</a>
-							)}
+								<div class="ttd-card-links">
+									<a href={directionsFromHotel(item.map)} target="_blank" rel="noopener" class="ttd-ext-link" aria-label={`Directions from Saco Bay Hotel to ${item.name}`}>
+										Directions from the hotel ↗
+									</a>
+									<a href={item.link} target="_blank" rel="noopener" class="ttd-ext-link">
+										{item.linkText} ↗
+									</a>
+								</div>
 							{item.blogLink && (
 								<a href={item.blogLink} class="ttd-blog-link">
 									{item.blogLinkText}
@@ -277,6 +478,14 @@ const categories = [
 						</article>
 					))}
 				</div>
+				{stayInquiries[cat.id] && (
+					<aside class="ttd-stay-inquiry">
+						<p>{stayInquiries[cat.id].description}</p>
+						<a href={`mailto:sales@sacobayhotel.com?subject=${encodeURIComponent(stayInquiries[cat.id].subject)}`} class="btn-primary">
+							{stayInquiries[cat.id].label}
+						</a>
+					</aside>
+				)}
 			</div>
 		</section>
 	))}
@@ -285,7 +494,7 @@ const categories = [
 		<div class="container ttd-cta-inner">
 			<div class="ttd-cta-text">
 				<h2>Stay Close to All of It</h2>
-				<p>Everything on this page is within a 30-minute drive of Saco Bay Hotel. Summer weekends fill first.</p>
+				<p>Stay in Saco near Old Orchard Beach, with easy access to local parks, downtown Biddeford, and the Maine coast.</p>
 			</div>
 			<div class="ttd-cta-actions">
 				<a href="/book" class="btn-primary">Check Availability</a>
@@ -333,6 +542,40 @@ const categories = [
 		max-width: 560px;
 	}
 
+	.ttd-quick-picks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .65rem;
+		margin-top: 1.5rem;
+	}
+	.ttd-quick-picks a {
+		border: 1px solid rgba(30, 45, 75, 0.24);
+		color: var(--navy-deep);
+		font-weight: 600;
+		font-size: var(--fs-sm);
+		border-radius: .3rem;
+		padding: .6rem .85rem;
+	}
+	.ttd-quick-picks a:hover { background: var(--bg-mist); }
+	.ttd-card-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .55rem 1rem;
+	}
+	.ttd-card-links a { text-decoration: underline; text-underline-offset: 3px; }
+
+	.ttd-stay-inquiry {
+		margin-top: 2rem;
+		padding: 1.25rem 1.5rem;
+		border: 1px solid rgba(30, 45, 75, .18);
+		border-radius: .4rem;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: .8rem 1.5rem;
+	}
+	.ttd-stay-inquiry p { margin: 0; flex: 1 1 18rem; color: var(--navy-deep); }
+
 	/* Category Nav */
 	.category-nav {
 		padding: 0;
@@ -370,6 +613,7 @@ const categories = [
 
 	/* Section Layout */
 	.ttd-section {
+		scroll-margin-top: 7rem;
 		padding: 5rem 0;
 	}
 

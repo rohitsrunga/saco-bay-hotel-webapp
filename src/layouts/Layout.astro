@@ -7,6 +7,8 @@ interface Props {
 }
 
 import '../styles/global.css';
+import { choiceBookingPage } from '../utils/choice-booking.mjs';
+const headerHotelName = 'Saco Bay Hotel - Saco/Old Orchard Beach';
 
 const { title, description = "Saco Bay Hotel in Saco, Maine, near Old Orchard Beach and the southern Maine coast.", minimalHeader = false, ogImage } = Astro.props;
 const ogImageUrl = ogImage ?? "https://sacobayhotel.com/assets/exterior_property.jpg";
@@ -37,7 +39,6 @@ const thingsToDoHref = `${baseUrl}things-to-do`;
 const blogHref = `${baseUrl}blog`;
 const homeBookingHref = `${baseUrl}#home`;
 const locationHref = `${baseUrl}location`;
-const isBookPage = pathname === `${basePath}/book`;
 
 ---
 
@@ -52,7 +53,6 @@ const isBookPage = pathname === `${basePath}/book`;
 		  gtag('js', new Date());
 		  gtag('config', 'G-DGMDCNMNWB');
 		</script>
-		{isBookPage && <script type="text/javascript" src="https://static1.cloudbeds.com/booking-engine/latest/static/js/immersive-experience/cb-immersive-experience.js"></script>}
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/png" sizes="64x64" href={`${baseUrl}favicon.png`} />
@@ -144,8 +144,8 @@ const isBookPage = pathname === `${basePath}/book`;
 		<header id="main-header" class={isHome ? "" : "scrolled"}>
 				<div class="header-container">
 					<div class="header-left">
-						<a href={homeHref} class="nav-brand-link">
-							<span class="nav-brand-text">Saco Bay Hotel</span>
+						<a href={homeHref} class="nav-brand-link" aria-label={headerHotelName}>
+							<span class="nav-brand-text">{headerHotelName}</span>
 						</a>
 						<nav class="main-nav left-nav">
 							<a href={roomsHref}>Rooms</a>
@@ -154,8 +154,8 @@ const isBookPage = pathname === `${basePath}/book`;
 						</nav>
 					</div>
 				<div class="header-center">
-					<a href={homeHref} class="logo-full">
-						<span class="logo-text">Saco Bay Hotel</span>
+					<a href={homeHref} class="logo-full" aria-label={headerHotelName}>
+						<span class="logo-text">{headerHotelName}</span>
 					</a>
 				</div>
 				<div class="header-right">
@@ -168,7 +168,7 @@ const isBookPage = pathname === `${basePath}/book`;
 								<span class="hamburger-line"></span>
 								<span class="hamburger-line"></span>
 							</button>
-							{!minimalHeader && <a href="/book" class="btn-book">Book Now</a>}
+							{!minimalHeader && <a href={choiceBookingPage} class="btn-book">Book Now</a>}
 						</div>
 					</nav>
 				</div>
@@ -184,7 +184,7 @@ const isBookPage = pathname === `${basePath}/book`;
 					<a href={thingsToDoHref} class="menu-link">Things to Do</a>
 					<a href={blogHref} class="menu-link">Local Guide</a>
 					<a href={locationHref} class="menu-link">Location</a>
-					<a href="/book" class="menu-link menu-link-book">Book Now</a>
+					<a href={choiceBookingPage} class="menu-link menu-link-book">Book Now</a>
 				</div>
 				<div class="menu-dropdown-footer">
 					<p>352 North St, Saco, ME 04072</p>
@@ -222,7 +222,7 @@ const isBookPage = pathname === `${basePath}/book`;
 						<div class="footer-nav-col">
 							<h4>Stay</h4>
 							<a href={roomsHref}>Rooms</a>
-							<a href="/book" class="footer-reservations-btn">Reservations</a>
+							<a href={choiceBookingPage} class="footer-reservations-btn">Reservations</a>
 						</div>
 						<div class="footer-nav-col">
 							<h4>Southern Maine</h4>
@@ -305,9 +305,9 @@ const isBookPage = pathname === `${basePath}/book`;
 			/* Brand wordmark: the one place capitals stay, as the logo sets it */
 			.nav-brand-text {
 				font-family: var(--font-serif);
-				font-size: 1.3rem;
+				font-size: clamp(.95rem, 1.5vw, 1.3rem);
 				font-weight: 500;
-				letter-spacing: 0.08em;
+				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				line-height: 1;
 				white-space: nowrap;
@@ -324,6 +324,13 @@ const isBookPage = pathname === `${basePath}/book`;
 				color: var(--white);
 				white-space: nowrap;
 				transition: opacity 0.25s ease;
+			}
+
+			.header-center .logo-text {
+				display: block;
+				text-align: center;
+				font-size: clamp(1.05rem, 1.65vw, 1.45rem);
+				letter-spacing: .025em;
 			}
 
 			.footer-logo {
@@ -600,7 +607,11 @@ const isBookPage = pathname === `${basePath}/book`;
 				.footer-nav { gap: 3rem; flex-wrap: wrap; }
 			}
 
-			@media (max-width: 768px) {
+			@media (min-width: 1025px) and (max-width: 1199px) {
+				#main-header, #main-header.scrolled { padding-inline: 2rem; }
+				.main-nav { gap: 1.1rem; }
+			}
+			@media (max-width: 1024px) {
 				#main-header {
 					padding: 1rem 1.25rem;
 				}
@@ -633,9 +644,11 @@ const isBookPage = pathname === `${basePath}/book`;
 					display: none;
 				}
 
-				.nav-brand-text {
-					font-size: 1.05rem;
-					letter-spacing: 0.06em;
+				.nav-brand-text,
+				.header-center .logo-text {
+					font-size: clamp(.68rem, 2.7vw, 1.22rem);
+					letter-spacing: 0;
+					text-transform: none;
 				}
 
 				.header-center {
@@ -692,14 +705,14 @@ const isBookPage = pathname === `${basePath}/book`;
 			}
 
 			@media (max-width: 400px) {
-				.nav-brand-text {
-					font-size: 0.85rem;
-					letter-spacing: 0.04em;
-				}
+				.nav-brand-text { font-size: clamp(.65rem, 2.65vw, .85rem); }
 
 				.btn-book {
 					padding: 0.55rem 0.8rem;
 				}
+			}
+			@media (max-width: 360px) {
+				#main-header.scrolled .btn-book { display: none; }
 			}
 		</style>
 
