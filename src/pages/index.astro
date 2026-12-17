@@ -1,9 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
-import kingImg from '../assets/property/king-room.jpg';
-import queenImg from '../assets/property/queen-room.jpg';
-import suiteImg from '../assets/rooms/suite.jpg';
+import kingImg from '../assets/choice-me066/ME066NkNk1Tempo-01.jpg';
+import queenImg from '../assets/choice-me066/ME066NqqTempo-05.jpg';
+import businessKingImg from '../assets/choice-me066/ME066Nk1Tempo-01.jpg';
+import typePhoto0 from '../assets/choice-me066/ME066SnkTempo-01.jpg';
+import typePhoto1 from '../assets/choice-me066/ME066NKHTemp1.jpg';
+import typePhoto2 from '../assets/choice-me066/ME066NKHTemp2.jpg';
 import exteriorImg from '../assets/property/entrance-porte-cochere.jpg';
 import buildingImg from '../assets/property/aerial-fall.jpg';
 import lobbyImg from '../assets/property/lobby-fireplace.jpg';
@@ -12,67 +15,47 @@ import heroImg from '../assets/property/front-elevation.jpg';
 const optimizedHero = await getImage({ src: heroImg, format: 'webp', width: Math.min(1920, heroImg.width), quality: 78 });
 const optimizedLobby = await getImage({ src: lobbyImg, format: 'webp', width: 1200 });
 
-const offers = [
-	{
-		discount: '15% OFF',
-		title: 'Book Direct: 1 Night',
-		detail: 'Book direct and save 15% on a single night'
-	},
-	{
-		discount: '20% OFF',
-		title: 'Book Direct: 2 Nights',
-		detail: 'Book direct and save 20% on a two-night stay'
-	},
-	{
-		discount: '25% OFF',
-		title: 'Book Direct: 3+ Nights',
-		detail: 'Book direct and save 25% on stays of three nights or more'
-	},
-	{
-		discount: '10% OFF',
-		title: 'AAA / AARP / Gov. Employee',
-		detail: 'Show your card or ID at check-in'
-	}
-];
-
 const roomSlides = [
 	{
-		id: 'king',
-		title: 'Deluxe King',
+		id: 'standard-king',
+		title: 'Standard King',
 		image: kingImg,
-		alt: 'Deluxe King room at Saco Bay Hotel Saco Maine',
-		specs: ['2 guests', '1 king bed', '350 sq ft'],
+		alt: 'Standard King room at Saco Bay Hotel Saco Maine',
+		specs: ['2 guests', '1 king bed'],
 		summary: 'A king bed, a work desk and blackout shades.',
 		description:
-			'A king bed, a proper desk, blackout shades and a Keurig, with 350 square feet to spread out in.'
+			'A king bed and a dedicated desk, plus a mini fridge and microwave.'
 	},
 	{
-		id: 'queen',
-		title: 'Deluxe Double Queen',
+		id: 'two-queens',
+		title: 'Two Queens',
 		image: queenImg,
-		alt: 'Deluxe Double Queen room with two queen beds at Saco Bay Hotel',
-		specs: ['Up to 4 guests', '2 queen beds', '280 sq ft'],
+		alt: 'Two queen beds against a light gray wall at Saco Bay Hotel',
+		specs: ['Up to 4 guests', '2 queen beds'],
 		summary: 'Two queen beds for families and small groups.',
 		description:
 			'The same desk, Keurig and blackout shades as the king rooms, with two queen beds for up to four guests.'
 	},
 	{
-		id: 'double',
-		title: 'Suite King',
-		image: suiteImg,
-		alt: 'Suite King room at Saco Bay Hotel Maine',
-		specs: ['Up to 4 guests', '1 king bed', 'Living area'],
-		summary: 'A full suite when you want more space than a standard room gives you.',
+		id: 'business-king',
+		title: 'Business King',
+		image: businessKingImg,
+		alt: 'Business King room with a sofa and king bed at Saco Bay Hotel',
+		specs: ['2 guests', '1 king bed', 'Sitting area'],
+		summary: 'A larger king room with a sofa bed.',
 		description:
-			'A king bed plus a living area with a sofa and a dining table, for longer stays or when you want room to spread out after a day out.'
-	}
+			'A larger room for two with a king bed, a sofa bed and a work desk.'
+	},
+	{ id: "one-bedroom-king-suite", title: "One-Bedroom King Suite", image: typePhoto0, alt: "King bedroom inside the one-bedroom suite", summary: "A separate king bedroom and a one-person sofa bed." },
+	{ id: "accessible-king-tub", title: "Accessible King with Tub", image: typePhoto1, alt: "Bedroom of the mobility-accessible king with a bathtub", summary: "One king bed and an accessible bathtub with grab bars and a portable tub seat." },
+	{ id: "accessible-king-roll-in", title: "Accessible King with Roll-In Shower", image: typePhoto2, alt: "Bedroom of the mobility-accessible king with a roll-in shower", summary: "One king bed and a roll-in shower with a portable shower seat." }
 ];
 
 const roomsHref = `${import.meta.env.BASE_URL}rooms`;
 const experienceHref = `${import.meta.env.BASE_URL}experience`;
 ---
 
-<Layout title="Saco Bay Hotel | Minutes from Old Orchard Beach, Maine" description="Stay at Saco Bay Hotel in Saco, ME, 3 miles from Old Orchard Beach pier, Palace Playland & southern Maine's best beaches. Book direct for best rates.">
+<Layout title="Saco Bay Hotel | Minutes from Old Orchard Beach, Maine" description="Stay at Saco Bay Hotel off I-95 Exit 35, near Old Orchard Beach, Palace Playland and the southern Maine coast. Book direct with Saco Bay Hotel.">
 	<link rel="preload" as="image" href={optimizedHero.src} fetchpriority="high" slot="head" />
 	<section id="home" class="hero-press">
 		<div id="hero-placeholder" class="hero-image-overlay" style={`background: url('${optimizedHero.src}') center/cover no-repeat;`}></div>
@@ -167,47 +150,12 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 				</div>
 			</div>
 
-				<div class="testimonials-carousel" aria-label="Offers and promotions">
-					<div class="testimonials-header">
-						<span class="eyebrow hero-eyebrow">Book direct and save</span>
-					</div>
-					<div class="testimonial-carousel-shell">
-						<button class="testimonial-nav prev" type="button" aria-label="Previous offer">‹</button>
-						<div class="testimonial-viewport">
-							<div class="testimonials-track">
-								{
-									offers.map((offer) => (
-										<article class="testimonial-card">
-											<div class="offer-discount">{offer.discount}</div>
-											<div class="offer-body">
-												<span class="offer-title">{offer.title}</span>
-												<p class="offer-detail">{offer.detail}</p>
-											</div>
-											<a href={`${import.meta.env.BASE_URL}book`} class="offer-cta">Book this rate</a>
-										</article>
-									))
-								}
-							</div>
-						</div>
-						<button class="testimonial-nav next" type="button" aria-label="Next offer">›</button>
-					</div>
-					<div class="testimonial-dots" aria-label="Offer pagination">
-						{
-							offers.map((_, index) => (
-								<button
-									type="button"
-									class={`testimonial-dot${index === 0 ? ' is-active' : ''}`}
-									data-index={index}
-									aria-label={`Go to offer ${index + 1}`}
-								></button>
-							))
-						}
-					</div>
-				</div>
+
 			</div>
 		</section>
 
 	<script>
+	import { choiceBookingUrl } from '../utils/choice-booking.mjs';
 		const video = document.getElementById('hero-video') as HTMLVideoElement | null;
 		const placeholder = document.getElementById('hero-placeholder') as HTMLElement | null;
 
@@ -271,119 +219,9 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		const checkout = checkoutInput?.value ?? '';
 		const adults = adultsSelect?.value ?? '2';
 		const rooms = roomsSelect?.value ?? '1';
-		window.location.href = `/book?checkin=${checkin}&checkout=${checkout}&adults=${adults}&rooms=${rooms}&currency=usd`;
+		window.location.href = choiceBookingUrl({ checkInDate: checkin, checkOutDate: checkout, adults, rooms });
 	});
 
-	const testimonialTrack = document.querySelector('.testimonials-track') as HTMLElement | null;
-		const testimonialViewport = document.querySelector('.testimonial-viewport') as HTMLElement | null;
-		const testimonialCards = Array.from(document.querySelectorAll('.testimonial-card')) as HTMLElement[];
-		const testimonialDots = Array.from(document.querySelectorAll('.testimonial-dot')) as HTMLButtonElement[];
-		const prevButton = document.querySelector('.testimonial-nav.prev') as HTMLButtonElement | null;
-		const nextButton = document.querySelector('.testimonial-nav.next') as HTMLButtonElement | null;
-		let activeSlide = 0;
-		let autoplayId: number | undefined;
-
-		function isMobileCarousel() {
-			return window.innerWidth <= 768;
-		}
-
-		function syncTestimonialViewportHeight() {
-			if (!testimonialViewport || testimonialCards.length === 0) return;
-
-			if (!isMobileCarousel()) {
-				testimonialViewport.style.height = '';
-				return;
-			}
-
-			const previousStyles = testimonialCards.map((card) => card.getAttribute('style'));
-
-			testimonialViewport.style.height = '';
-			testimonialCards.forEach((card) => {
-				card.style.position = 'relative';
-				card.style.inset = 'auto';
-				card.style.opacity = '1';
-				card.style.transform = 'none';
-				card.style.pointerEvents = 'none';
-				card.style.visibility = 'hidden';
-				card.style.height = 'auto';
-			});
-
-			const tallestCardHeight = Math.max(...testimonialCards.map((card) => card.offsetHeight));
-
-			testimonialCards.forEach((card, index) => {
-				const previousStyle = previousStyles[index];
-				if (previousStyle) {
-					card.setAttribute('style', previousStyle);
-				} else {
-					card.removeAttribute('style');
-				}
-			});
-
-			testimonialViewport.style.height = `${tallestCardHeight}px`;
-		}
-
-		function renderTestimonials(index: number) {
-			if (!testimonialTrack || !testimonialViewport || testimonialCards.length === 0) return;
-
-			activeSlide = (index + testimonialCards.length) % testimonialCards.length;
-
-			if (isMobileCarousel()) {
-				testimonialTrack.style.transform = 'none';
-				testimonialCards.forEach((card, cardIndex) => {
-					card.classList.remove('is-active', 'is-before', 'is-after');
-					if (cardIndex === activeSlide) {
-						card.classList.add('is-active');
-					} else if (cardIndex === (activeSlide - 1 + testimonialCards.length) % testimonialCards.length) {
-						card.classList.add('is-before');
-					} else {
-						card.classList.add('is-after');
-					}
-				});
-			} else {
-				testimonialTrack.style.transform = 'translateX(0)';
-				testimonialCards.forEach((card) => {
-					card.classList.remove('is-active', 'is-before', 'is-after');
-				});
-			}
-
-			testimonialDots.forEach((dot, dotIndex) => {
-				dot.classList.toggle('is-active', dotIndex === activeSlide);
-			});
-		}
-
-		function startAutoplay() {
-			window.clearInterval(autoplayId);
-			if (!isMobileCarousel()) return;
-			autoplayId = window.setInterval(() => renderTestimonials(activeSlide + 1), 4000);
-		}
-
-		prevButton?.addEventListener('click', () => {
-			renderTestimonials(activeSlide - 1);
-			startAutoplay();
-		});
-
-		nextButton?.addEventListener('click', () => {
-			renderTestimonials(activeSlide + 1);
-			startAutoplay();
-		});
-
-		testimonialDots.forEach((dot) => {
-			dot.addEventListener('click', () => {
-				const index = Number(dot.dataset.index ?? 0);
-				renderTestimonials(index);
-				startAutoplay();
-			});
-		});
-
-		window.addEventListener('resize', () => {
-			syncTestimonialViewportHeight();
-			renderTestimonials(activeSlide);
-			startAutoplay();
-		});
-
-		syncTestimonialViewportHeight();
-		renderTestimonials(0);
-		startAutoplay();
 	</script>
 
 	<section class="experience bg-coastal">
@@ -393,8 +231,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 					<Image src={exteriorImg} alt="Covered front entrance at Saco Bay Hotel in Saco Maine" loading="lazy" width={900} height={600} />
 				</div>
 					<div class="experience-content">
-					<h2 class="experience-heading">Three Miles from Old Orchard Beach</h2>
-					<p>We are on North Street in Saco, seven minutes from the Old Orchard Beach pier and a short drive from Camp Ellis, Ferry Beach and downtown Biddeford.</p>
+					<h2 class="experience-heading">Near Old Orchard Beach</h2>
+					<p>Find us on North Street in Saco, just off I-95 Exit 35 and a short drive from Old Orchard Beach, Ferry Beach and downtown Biddeford.</p>
 					<p>It works well for beach weekends, family trips and a few days on the coast. Parking is free and on site, and hot breakfast is included every morning.</p>
 					<a href="/book" class="btn-primary">Book a room</a>
 				</div>
@@ -402,7 +240,11 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		</div>
 	</section>
 
-	<section id="rooms" class="suites-vertical-gallery bg-navy">
+	<section id="rooms" class="suites-vertical-gallery bg-navy" aria-labelledby="home-room-types">
+		<div class="container rooms-intro">
+			<h2 id="home-room-types">Explore All Six Room Types</h2>
+			<a href={roomsHref} class="room-see-more">Compare all rooms</a>
+		</div>
 		<div class="rooms-carousel-shell rooms-carousel-desktop">
 			<button class="rooms-nav prev" type="button" aria-label="Previous room">‹</button>
 			<div class="rooms-carousel-viewport">
@@ -418,7 +260,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 										<h2>{room.title}</h2>
 										<p>{room.summary}</p>
 									</div>
-									<a href={roomsHref} class="room-see-more">
+									<a href={`${roomsHref}/#${room.id}`} class="room-see-more">
 										See room details
 									</a>
 								</div>
@@ -431,12 +273,12 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		</div>
 		<div class="rooms-carousel-dots" aria-label="Rooms pagination">
 			{
-				roomSlides.map((_, index) => (
+				roomSlides.map((room, index) => (
 					<button
 						type="button"
 						class={`rooms-dot${index === 0 ? ' is-active' : ''}`}
 						data-index={index}
-						aria-label={`Go to room ${index + 1}`}
+						aria-label={`Show ${room.title} (${index + 1} of ${roomSlides.length})`}
 					></button>
 				))
 			}
@@ -455,7 +297,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 								<div class="room-mobile-content">
 									<h2>{room.title}</h2>
 									<p>{room.summary}</p>
-									<a href={roomsHref} class="room-see-more">
+									<a href={`${roomsHref}/#${room.id}`} class="room-see-more">
 										See room details
 									</a>
 								</div>
@@ -468,12 +310,12 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		</div>
 		<div class="rooms-mobile-dots" aria-label="Mobile rooms pagination">
 			{
-				roomSlides.map((_, index) => (
+				roomSlides.map((room, index) => (
 					<button
 						type="button"
 						class={`rooms-mobile-dot${index === 0 ? ' is-active' : ''}`}
 						data-index={index}
-						aria-label={`Go to mobile room ${index + 1}`}
+						aria-label={`Show ${room.title} (${index + 1} of ${roomSlides.length})`}
 					></button>
 				))
 			}
@@ -608,13 +450,13 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 					<h2 class="amenity-heading">Breakfast, Parking &amp; an Airport Shuttle</h2>
 					<div class="amenities-feature-card">
 						<div class="amenities-summary-grid">
-							<p class="amenity-subtext">Hot breakfast every morning, free parking and fast WiFi, plus a 24-hour shuttle to the Portland airport.</p>
+							<p class="amenity-subtext">Hot breakfast every morning, free parking and free Wi-Fi, plus an airport shuttle for a fee.</p>
 							<div class="amenities-summary-side">
 								<ul class="amenity-highlight-list">
 									<li>Hot breakfast included daily</li>
 									<li>Free on-site parking</li>
-									<li>24-hour airport shuttle ($30 one way per room)</li>
-									<li>Fast WiFi</li>
+									<li>Airport shuttle (fee applies; ask the front desk)</li>
+									<li>Free Wi-Fi</li>
 								</ul>
 							</div>
 								<a href={experienceHref} class="amenity-detail-link">See all amenities</a>
@@ -796,6 +638,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		letter-spacing: -0.022em;
 		max-width: 16ch;
 	}
+
 
 		.slogan-divider-line {
 			width: 40px;
@@ -1127,6 +970,12 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		padding-bottom: 1.5rem;
 		position: relative;
 		z-index: 12;
+	}
+
+	.rooms-intro h2 {
+		font: 400 clamp(1.9rem, 4vw, 3.25rem)/1.12 var(--font-serif);
+		color: var(--white);
+		margin: 0 0 .65rem;
 	}
 
 	.rooms-carousel-shell {

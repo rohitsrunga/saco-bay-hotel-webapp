@@ -1,105 +1,143 @@
 ---
+import { choiceBookingPage } from '../utils/choice-booking.mjs';
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import kingImg from '../assets/property/king-room.jpg';
-import queenImg from '../assets/property/queen-room.jpg';
-import suiteImg from '../assets/rooms/suite.jpg';
+import kingImg from '../assets/choice-me066/ME066NkNk1Tempo-01.jpg';
+import queenImg from '../assets/choice-me066/ME066NqqTempo-05.jpg';
+import businessKingImg from '../assets/choice-me066/ME066Nk1Tempo-01.jpg';
+import accessibleTubImg from '../assets/choice-me066/ME066NKHTemp1.jpg';
+import accessibleShowerImg from '../assets/choice-me066/ME066NKHTemp2.jpg';
+import suiteImg from '../assets/choice-me066/ME066SnkTempo-01.jpg';
+import pME066NKHTemp9 from '../assets/choice-me066/ME066NKHTemp9.jpg';
+import pME066Nk1Tempo_02 from '../assets/choice-me066/ME066Nk1Tempo-02.jpg';
+import pME066Nk1Tempo_03 from '../assets/choice-me066/ME066Nk1Tempo-03.jpg';
+import pME066NkTempo_01 from '../assets/choice-me066/ME066NkTempo-01.jpg';
+import pME066NkTempo_02 from '../assets/choice-me066/ME066NkTempo-02.jpg';
+import pME066NqqTempo_02 from '../assets/choice-me066/ME066NqqTempo-02.jpg';
+import pME066NqqTempo_03 from '../assets/choice-me066/ME066NqqTempo-03.jpg';
+import pME066NqqTempo_04 from '../assets/choice-me066/ME066NqqTempo-04.jpg';
+import pME066NqqTempo_06 from '../assets/choice-me066/ME066NqqTempo-06.jpg';
+import pME066NqqTempo_07 from '../assets/choice-me066/ME066NqqTempo-07.jpg';
+import pME066NqqTempo_08 from '../assets/choice-me066/ME066NqqTempo-08.jpg';
+import pME066SnkTempo_02 from '../assets/choice-me066/ME066SnkTempo-02.jpg';
+import suiteLivingWide from '../assets/choice-me066/ME066SnkLivingArea-02.jpg';
+import suiteLivingSofa from '../assets/choice-me066/ME066SnkLivingArea-01.jpg';
+import suiteBathroom from '../assets/choice-me066/ME066SnkBathroom-01.jpg';
 
 const rooms = [
 	{
-		title: 'Deluxe King',
-		image: kingImg,
-		alt: 'Deluxe King room at Saco Bay Hotel Saco Maine',
-		specs: ['2 guests', '1 king bed', '350 sq ft'],
+		id: 'standard-king',
+		choiceRoomCode: 'NK',
+		title: 'Standard King',
+		photos: [{ image: kingImg, alt: 'Standard King room at Saco Bay Hotel' }, { image: pME066NkTempo_01, alt: 'King bed and nightstands' }, { image: pME066NkTempo_02, alt: 'King bed and TV from the window side' }],
+		specs: ['2 guests', '1 king bed'],
 		description:
-			'A king bed, a proper desk and 350 square feet. A good choice if you are staying more than a night.',
-		highlights: ['Dedicated desk', 'Keurig coffee maker', 'Fridge & microwave (select rooms)', 'Fast WiFi']
+			'A non-smoking room for two, with one king bed and a desk with an ergonomic chair.',
+		highlights: ['Dedicated desk', 'Keurig coffee maker', 'Mini fridge & microwave', 'Free Wi-Fi']
 	},
 	{
-		title: 'Deluxe Double Queen',
-		image: queenImg,
-		alt: 'Deluxe Double Queen room at Saco Bay Hotel Saco Maine',
+		id: 'two-queens',
+		choiceRoomCode: 'NQQ',
+		title: 'Two Queens',
+		photos: [{ image: queenImg, alt: 'Two queen beds against a light gray wall at Saco Bay Hotel' }, { image: pME066NqqTempo_02, alt: 'Two queen beds with gray walls' }, { image: pME066NqqTempo_03, alt: 'Two queen beds and TV' }, { image: pME066NqqTempo_04, alt: 'Two queen beds viewed from the window' }, { image: pME066NqqTempo_06, alt: 'Desk and coffee maker' }, { image: pME066NqqTempo_07, alt: 'Guest bathroom and closet' }, { image: pME066NqqTempo_08, alt: 'Guest bathroom vanity and tub' }],
 		specs: ['Up to 4 guests', '2 queen beds'],
 		description:
-			'Two queen beds and the same desk, Keurig and WiFi as the king rooms. It suits families, friends travelling together or a small group.',
-		highlights: ['Two queen beds', 'Work desk', 'Fast WiFi', 'Keurig coffee maker', 'Fridge & microwave (select rooms)']
+			'A non-smoking room with two queen beds for up to four guests.',
+		highlights: ['Two queen beds', 'Work desk', 'Free Wi-Fi', 'Keurig coffee maker', 'Mini fridge & microwave']
 	},
 	{
-		title: 'Suite King',
-		image: suiteImg,
-		alt: 'Suite King room at Saco Bay Hotel Maine',
-		specs: ['Up to 4 guests', '1 king bed', 'Living area'],
+		id: 'business-king',
+		choiceRoomCode: 'NK1',
+		title: 'Business King',
+		photos: [{ image: businessKingImg, alt: 'Business King room with a sofa and king bed at Saco Bay Hotel' }, { image: kingImg, alt: 'King bed' }, { image: pME066Nk1Tempo_02, alt: 'Sofa and work area' }, { image: pME066Nk1Tempo_03, alt: 'King bed near the window' }],
+		specs: ['2 guests', '1 king bed', 'Sitting area'],
 		description:
-			'Our largest room type: a king bed plus a living area with a sofa and a dining table. Good for longer stays or when you want space after a beach day.',
-		highlights: ['King bed', 'Sofa and dining table', 'Fast WiFi', 'Keurig coffee maker', 'Fridge & microwave (select rooms)']
+			'A larger, non-smoking room for two with a king bed, a sofa bed and a desk with an ergonomic chair.',
+		highlights: ['King bed', 'Sofa bed', 'Free Wi-Fi', 'Keurig coffee maker', 'Mini fridge & microwave']
+	},
+	{
+		id: 'one-bedroom-king-suite',
+		choiceRoomCode: 'SNK',
+		title: 'One-Bedroom King Suite',
+		photos: [
+			{ image: suiteImg, alt: 'King bedroom in the one-bedroom suite at Saco Bay Hotel' },
+			{ image: suiteLivingWide, alt: 'Separate suite living room with a sofa, TV and desk' },
+			{ image: pME066SnkTempo_02, alt: 'King bedroom with a dresser and TV' },
+			{ image: suiteLivingSofa, alt: 'Blue sofa and coffee table in the suite’s sitting area' },
+			{ image: suiteBathroom, alt: 'Suite bathroom with a vanity and shower' }
+		],
+		specs: ['1 king bed', '1-person sofa bed', 'Separate bedroom'],
+		description: 'A non-smoking suite with a separate king bedroom, a one-person sofa bed and a shower. Sleeps up to four with an extra bed; confirm availability with Choice.',
+		highlights: ['Shower', '55-inch TV', 'Desk with ergonomic chair', 'Hair dryer']
+	},
+	{
+		id: 'accessible-king-tub',
+		choiceRoomCode: 'NKH',
+		title: 'Mobility-accessible king, accessible bathtub',
+		photos: [{ image: accessibleTubImg, alt: 'Bedroom of the mobility-accessible king with a bathtub at Saco Bay Hotel' }, { image: accessibleShowerImg, alt: 'Alternate accessible king bedroom view' }, { image: pME066NKHTemp9, alt: 'Accessible bathtub with grab bars and bathroom sink' }],
+		specs: ['2 guests', '1 king bed', 'Accessible bathtub'],
+		description: 'A non-smoking room for two with a king bed, an accessible bathtub with grab bars, a portable tub seat, an accessible sink and lowered controls.',
+		highlights: ['Grab bars and portable tub seat', 'Lowered controls', 'Accessible bathroom sink']
+	},
+	{
+		id: 'accessible-king-roll-in',
+		choiceRoomCode: 'NKHR',
+		title: 'Mobility-accessible king, roll-in shower',
+		photos: [{ image: accessibleShowerImg, alt: 'Bedroom of the mobility-accessible king with a roll-in shower at Saco Bay Hotel' }],
+		specs: ['2 guests', '1 king bed', 'Roll-in shower'],
+		description: 'A non-smoking room for two with a king bed, a roll-in shower, a portable shower seat, an accessible sink, lowered controls and toilet grab bars.',
+		highlights: ['Portable shower seat', 'Lowered controls', 'Accessible bathroom sink', 'Toilet grab bars']
 	}
 ];
 ---
 
-<Layout title="Rooms & Suites | Saco Bay Hotel, Saco, Maine" description="Choose from Deluxe King, Double Queen, or Suite King rooms at Saco Bay Hotel. Modern comfort near Old Orchard Beach and the Maine coast.">
-	<script type="application/ld+json" set:html={JSON.stringify([
-		{
-			"@context": "https://schema.org",
-			"@type": "HotelRoom",
-			"name": "Deluxe King",
-			"description": "Spacious king room with a dedicated desk and Keurig at Saco Bay Hotel in Saco, Maine, minutes from Old Orchard Beach. Fridge and microwave available in select rooms.",
-			"occupancy": { "@type": "QuantitativeValue", "maxValue": 2 },
-			"bed": { "@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1 },
-			"amenityFeature": [
-				{ "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true },
-				{ "@type": "LocationFeatureSpecification", "name": "Keurig Coffee Maker", "value": true },
-				{ "@type": "LocationFeatureSpecification", "name": "Dedicated Desk", "value": true }
-			],
-			"image": "https://sacobayhotel.com/assets/rooms/king.jpg"
-		},
-		{
-			"@context": "https://schema.org",
-			"@type": "HotelRoom",
-			"name": "Deluxe Double Queen",
-			"description": "Double queen room with two beds, great for families or groups visiting Old Orchard Beach, Maine.",
-			"occupancy": { "@type": "QuantitativeValue", "maxValue": 4 },
-			"bed": { "@type": "BedDetails", "typeOfBed": "Queen", "numberOfBeds": 2 },
-			"amenityFeature": [
-				{ "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true },
-				{ "@type": "LocationFeatureSpecification", "name": "Keurig Coffee Maker", "value": true }
-			],
-			"image": "https://sacobayhotel.com/assets/rooms/queen.jpg"
-		},
-		{
-			"@context": "https://schema.org",
-			"@type": "HotelRoom",
-			"name": "Suite King",
-			"description": "Full suite with a king bed and separate living area at Saco Bay Hotel in Saco, Maine.",
-			"occupancy": { "@type": "QuantitativeValue", "maxValue": 4 },
-			"bed": { "@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1 },
-			"amenityFeature": [
-				{ "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true },
-				{ "@type": "LocationFeatureSpecification", "name": "Separate Living Area", "value": true },
-				{ "@type": "LocationFeatureSpecification", "name": "Keurig Coffee Maker", "value": true }
-			],
-			"image": "https://sacobayhotel.com/assets/rooms/suite.jpg"
-		}
-	])} />
+<Layout title="Rooms & Suites | Saco Bay Hotel, Saco, Maine" description="Explore king rooms, two-queen rooms, a one-bedroom suite and mobility-accessible rooms at Saco Bay Hotel near Old Orchard Beach.">
+	<script type="application/ld+json" set:html={JSON.stringify(rooms.map((room) => ({
+		"@context": "https://schema.org",
+		"@type": "HotelRoom",
+		"name": room.title,
+		"description": room.description
+	})))} />
 	<section class="rooms-hero bg-warm">
 		<div class="container rooms-hero-inner">
 			<h1>Rooms & Suites</h1>
-			<p>Three room types, each with a desk, a Keurig and fast WiFi, and hot breakfast included. Saco Bay Hotel is seven minutes from Old Orchard Beach and five from Funtown Splashtown USA.</p>
+			<p>Find the right room for your stay near Old Orchard Beach. All rooms are non-smoking and include free Wi-Fi, a 55-inch TV, a coffee maker, a mini fridge and a microwave.</p>
 		</div>
 	</section>
 
 	<section class="rooms-overview bg-coastal">
 		<div class="container">
 			<div class="section-heading">
-				<h2 class="navy-text">Three Room Types</h2>
-				<p>Every room has WiFi and a Keurig, and select rooms add a fridge and microwave. The difference is the beds and how much space you get.</p>
+				<h2 class="navy-text">All Six Room Types</h2>
+				<p>Compare the six layouts below and check current rates and availability on Choice Hotels.</p>
 			</div>
 
 			<div class="rooms-editorial-stack">
 				{
 					rooms.map((room, index) => (
-						<article class={`room-feature${index % 2 === 1 ? ' reverse' : ''}`}>
-							<div class="room-feature-image">
-								<Image src={room.image} alt={room.alt} loading="lazy" width={1200} height={800} />
+						<article id={room.id} class={`room-feature${index % 2 === 1 ? ' reverse' : ''}`}>
+							<div class="room-feature-image" data-room-gallery aria-label={`${room.title} photos`}>
+								<div class="room-gallery-stage">
+									{room.photos.map((photo, i) => (
+										<Image src={photo.image} alt={photo.alt} loading="lazy" width={1200} height={photo.image.height > photo.image.width ? Math.round(1200 * photo.image.height / photo.image.width) : 800} data-gallery-fit={photo.image.height > photo.image.width ? "contain" : undefined} data-gallery-slide hidden={i !== 0} />
+									))}
+									{room.photos.length > 1 && (
+										<div class="room-gallery-controls" data-gallery-controls hidden>
+											<button type="button" class="gallery-prev" data-gallery-step="-1" aria-label={`Previous photo of ${room.title}`}>‹</button>
+											<button type="button" class="gallery-next" data-gallery-step="1" aria-label={`Next photo of ${room.title}`}>›</button>
+											<span class="gallery-count" data-gallery-count aria-live="polite">1 / {room.photos.length}</span>
+										</div>
+									)}
+								</div>
+								{room.photos.length > 1 && (
+									<div class="room-gallery-thumbs" data-gallery-thumbs hidden aria-label={`Select a photo of ${room.title}`}>
+										{room.photos.map((photo, i) => (
+											<button type="button" data-gallery-target={i} aria-label={`Photo ${i + 1}: ${photo.alt}`} aria-pressed={i === 0}>
+												<Image src={photo.image} alt="" loading="lazy" width={112} height={76} />
+											</button>
+										))}
+									</div>
+								)}
 							</div>
 							<div class="room-feature-content">
 								<h3>{room.title}</h3>
@@ -110,7 +148,7 @@ const rooms = [
 								<ul class="room-feature-list">
 									{room.highlights.map((item) => <li>{item}</li>)}
 								</ul>
-								<a href="/book" class="btn-primary">Book this room</a>
+								<a href={`${choiceBookingPage}/rates?roomCode=${room.choiceRoomCode}`} class="btn-primary" aria-label={`Check rates for ${room.title}`}>Check Rates</a>
 							</div>
 						</article>
 					))
@@ -119,12 +157,53 @@ const rooms = [
 		</div>
 	</section>
 
+	<section class="rooms-overview bg-coastal" aria-labelledby="accessible-booking">
+		<div class="container">
+			<h2 id="accessible-booking" class="navy-text">Booking an accessible room?</h2>
+			<p>The two accessible kings may have the same title on Choice. Open Room Details to confirm the bathroom type, or call <a href="tel:+12072869600">(207) 286-9600</a> for help.</p>
+		</div>
+	</section>
+
 	<section class="rooms-amenity-note bg-warm">
 		<div class="container rooms-amenity-note-inner">
-			<p>Every room includes <strong>hot breakfast daily</strong>, free on-site parking, fast WiFi, and access to the outdoor pool. <a href="/experience">See everything that's included</a></p>
+			<p>Every room includes <strong>hot breakfast daily</strong>, free on-site parking, free Wi-Fi, and access to the seasonal outdoor pool. <a href="/experience">See everything that's included</a></p>
 		</div>
 	</section>
 </Layout>
+
+<script>
+	for (const gallery of document.querySelectorAll<HTMLElement>('[data-room-gallery]')) {
+		const slides = [...gallery.querySelectorAll<HTMLElement>('[data-gallery-slide]')];
+		if (slides.length < 2) continue;
+		const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-target]')];
+		const stage = gallery.querySelector<HTMLElement>('.room-gallery-stage');
+		const counter = gallery.querySelector<HTMLElement>('[data-gallery-count]');
+		let index = 0;
+
+		function selectPhoto(next: number) {
+			index = (next + slides.length) % slides.length;
+			slides.forEach((slide, i) => { slide.hidden = i !== index; });
+			thumbs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+			if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
+		}
+		for (const el of gallery.querySelectorAll<HTMLElement>('[data-gallery-controls], [data-gallery-thumbs]')) el.hidden = false;
+		thumbs.forEach((button, i) => button.addEventListener('click', () => selectPhoto(i)));
+		gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-step]').forEach((button) => {
+			button.addEventListener('click', () => selectPhoto(index + Number(button.dataset.galleryStep)));
+		});
+		let start: Touch | undefined;
+		stage?.addEventListener('touchstart', e => { start = e.touches[0]; }, { passive: true });
+		stage?.addEventListener('touchend', e => {
+			const end = e.changedTouches[0];
+			if (start && end) {
+				const dx = end.clientX - start.clientX;
+				const dy = end.clientY - start.clientY;
+				if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) selectPhoto(index + (dx < 0 ? 1 : -1));
+			}
+			start = undefined;
+		}, { passive: true });
+	}
+</script>
 
 <style>
 	.rooms-hero {
@@ -183,6 +262,7 @@ const rooms = [
 	}
 
 	.room-feature {
+		scroll-margin-top: 6.5rem;
 		display: grid;
 		grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
 		align-items: stretch;
@@ -199,12 +279,65 @@ const rooms = [
 		order: 2;
 	}
 
-	.room-feature-image img {
+	.room-feature-image { min-width: 0; background: #f3f0e9; }
+	.room-gallery-stage { position: relative; }
+	.room-gallery-stage img[data-gallery-fit="contain"] { object-fit: contain; background: var(--bg-mist); }
+	.room-gallery-stage img {
 		display: block;
 		width: 100%;
-		height: 100%;
-		min-height: 420px;
+		height: auto;
+		aspect-ratio: 3 / 2;
 		object-fit: cover;
+	}
+	.room-feature-image [hidden] { display: none !important; }
+	.room-gallery-controls button {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 44px;
+		height: 44px;
+		border: 1px solid rgba(255,255,255,.65);
+		border-radius: 50%;
+		background: rgba(18,31,53,.88);
+		color: #fff;
+		font-size: 2rem;
+		line-height: 1;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+	}
+	.gallery-prev { left: .65rem; }
+	.gallery-next { right: .65rem; }
+	.gallery-count {
+		position: absolute;
+		bottom: .65rem;
+		right: .75rem;
+		padding: .25rem .6rem;
+		border-radius: 999px;
+		background: rgba(18,31,53,.88);
+		color: #fff;
+		font-size: .85rem;
+	}
+	.room-gallery-thumbs {
+		display: flex;
+		align-items: center;
+		gap: .5rem;
+		padding: .65rem .7rem .45rem;
+		overflow-x: auto;
+	}
+	.room-gallery-thumbs button {
+		flex: 0 0 64px;
+		padding: 2px;
+		border: 2px solid transparent;
+		border-radius: .25rem;
+		background: none;
+		cursor: pointer;
+	}
+	.room-gallery-thumbs img { display: block; width: 100%; height: 42px; object-fit: cover; border-radius: .15rem; }
+	.room-gallery-thumbs button[aria-pressed="true"] { border-color: #1e2d4b; }
+	.room-gallery-controls button:focus-visible, .room-gallery-thumbs button:focus-visible {
+		outline: 3px solid #426eaf;
+		outline-offset: 2px;
 	}
 
 	.room-feature-content {
@@ -320,7 +453,7 @@ const rooms = [
 			font-size: var(--fs-base);
 		}
 
-		.room-feature-image img {
+		.room-gallery-stage img {
 			min-height: 280px;
 		}
 

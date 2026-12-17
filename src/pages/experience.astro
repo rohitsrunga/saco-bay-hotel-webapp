@@ -6,13 +6,11 @@ import frontImg from '../assets/property/front-elevation.jpg';
 import entranceImg from '../assets/property/entrance-porte-cochere.jpg';
 import lobbyImg from '../assets/property/lobby-fireplace.jpg';
 import breakfastImg from '../assets/property/breakfast-room.jpg';
-import kingImg from '../assets/property/king-room.jpg';
-import queenImg from '../assets/property/queen-room.jpg';
-import bathroomImg from '../assets/property/bathroom.jpg';
+import kingImg from '../assets/choice-me066/ME066NkNk1Tempo-01.jpg';
+import queenImg from '../assets/choice-me066/ME066NqqTempo-05.jpg';
 import corridorImg from '../assets/property/corridor.jpg';
 import checkInImg from '../assets/gallery/check_in_area_lobby.jpg';
-import deskAreaImg from '../assets/gallery/room_desk_working_area.jpg';
-import suiteCommonImg from '../assets/gallery/suite_common_area.jpg';
+import suiteImg from '../assets/choice-me066/ME066SnkTempo-01.jpg';
 import foodImg from '../assets/amenities/food.jpg';
 
 // layout: 'feature' = 2x2 tile, 'wide' = 2x1, 'tall' = 1x2, default = 1x1.
@@ -58,10 +56,10 @@ const galleryItems = [
 	},
 	{
 		id: 'king',
-		title: 'Deluxe King',
+		title: 'Standard King',
 		image: kingImg,
 		layout: 'feature',
-		alt: 'Deluxe King guest room with a sunlit window at Saco Bay Hotel',
+		alt: 'Standard King guest room with a sunlit window at Saco Bay Hotel',
 		caption: 'A king room with a clean setup and enough space to settle in after a day around Saco or Old Orchard.'
 	},
 	{
@@ -70,13 +68,6 @@ const galleryItems = [
 		image: queenImg,
 		alt: 'Guest room with two queen beds at Saco Bay Hotel',
 		caption: 'Two queen beds for families, friends, or anyone who needs a little more sleeping space.'
-	},
-	{
-		id: 'bathroom',
-		title: 'Guest Bathroom',
-		image: bathroomImg,
-		alt: 'Guest bathroom with a navy vanity and fresh towels at Saco Bay Hotel',
-		caption: 'A full vanity, plenty of counter space, and fresh towels.'
 	},
 	{
 		id: 'corridor',
@@ -95,18 +86,10 @@ const galleryItems = [
 	},
 	{
 		id: 'suite',
-		title: 'Suite Living Space',
-		image: suiteCommonImg,
-		layout: 'feature',
-		alt: 'Suite living area at Saco Bay Hotel',
-		caption: 'The suite living area, with more elbow room if you want something beyond a standard room.'
-	},
-	{
-		id: 'desk',
-		title: 'Work Desk',
-		image: deskAreaImg,
-		alt: 'Guest room desk and work area at Saco Bay Hotel',
-		caption: 'A desk and workspace if you need to answer email before heading back out.'
+		title: 'One-Bedroom King Suite',
+		image: suiteImg,
+		alt: 'King bedroom inside the one-bedroom suite at Saco Bay Hotel',
+		caption: 'A separate king bedroom in the one-bedroom suite.'
 	}
 ];
 
@@ -125,16 +108,20 @@ const gallery = await Promise.all(
 const amenityGroups = [
 	{
 		title: 'The Essentials',
-		description: 'What comes with every stay, from breakfast and parking to the pool and meeting rooms.',
+		description: 'What’s included with your stay, plus services available on request.',
 		image: foodImg,
 		imageAlt: 'Hot breakfast included at Saco Bay Hotel',
 		items: [
 			'Hot breakfast included every morning',
-			'Outdoor Pool',
-			'Conference Center & Meeting Rooms',
-			'Complimentary on-site parking',
-			'Fast WiFi',
-			'Refrigerator and microwave (select rooms)',
+			'Seasonal outdoor pool',
+			'Meeting rooms (ask the front desk about availability and fees)',
+			'24-hour front desk',
+			'Fitness center and business center',
+			'Guest laundry (fee may apply)',
+			'Elevator',
+			'Free on-site parking during your stay',
+			'Free Wi-Fi',
+			'Mini fridge and microwave',
 			'Keurig coffee makers',
 			'Plush bedding and linens',
 			'Dedicated work surface in all rooms',
@@ -143,19 +130,19 @@ const amenityGroups = [
 	},
 	{
 		title: 'Around the Area',
-		description: 'Drive times from the hotel to the beaches, parks and towns nearby.',
+		description: 'Beaches, parks and towns a short drive from the hotel.',
 		image: aerialImg,
 		imageAlt: 'Aerial view of Saco Bay Hotel in fall, just off I-95 in Saco, Maine',
 		items: [
-			'Old Orchard Beach pier, boardwalk, and Palace Playland · 3 mi, 7 min',
-			"Funtown Splashtown USA · Maine's largest amusement and water park · 1.5 mi, 5 min",
-			'Ferry Beach State Park for swimming and nature trails · 2 mi, 6 min',
+			'Old Orchard Beach pier, boardwalk and Palace Playland · a short drive',
+			"Funtown Splashtown USA · about 1.8 mi",
+			'Ferry Beach State Park · about 5.2 mi',
 			'Saco River for kayaking and canoe launches · 3 mi, 7 min',
 			'Camp Ellis beach and the Saco Bay jetty walk · 4 mi, 9 min',
 			'East Point Sanctuary in Biddeford Pool for birding and coastal views · 8 mi, 15 min',
-			'Scarborough Marsh, the largest salt marsh in Maine · 7 mi, 12 min',
+			'Scarborough Marsh Audubon Center · about 7.1 mi',
 			"Downtown Biddeford's restaurant and arts scene · 4 mi, 10 min",
-			'Portland Head Light · 22 mi, 30 min',
+			'Portland Head Light · about 18.9 mi',
 			'Portland Old Port · 20 mi, 28 min'
 		]
 	}
@@ -168,19 +155,19 @@ const faqs = [
 	},
 	{
 		question: 'Pets',
-		answer: 'We do not allow pets, with the exception of ADA service animals.'
+		answer: 'Pets are not allowed. Service animals are welcome.'
 	},
 	{
 		question: 'Check-in / Check-out',
-		answer: 'Standard check-in is at 3pm and check-out is at 11am.'
+		answer: 'Check-in starts at 3 p.m. Check-out is at 11 a.m.'
 	},
 	{
 		question: 'Parking',
-		answer: 'Parking is free and right on site, with no pass needed.'
+		answer: 'On-site parking is free during your stay.'
 	},
 	{
 		question: 'Park & Fly',
-		answer: 'If you are flying out of PWM, this is an easy place to stay the night before so you are not driving half-asleep to the airport.'
+		answer: 'Call the front desk to confirm extended parking and paid shuttle service before booking.'
 	},
 	{
 		question: 'Getting around',
@@ -188,7 +175,7 @@ const faqs = [
 	},
 	{
 		question: 'Pool',
-		answer: 'We have a seasonal outdoor pool available to all guests, open during the summer months.'
+		answer: 'The outdoor pool is seasonal and closed October 15 through May 15.'
 	}
 ];
 ---
@@ -206,27 +193,27 @@ const faqs = [
 			{
 				"@type": "Question",
 				"name": "Are pets allowed at Saco Bay Hotel?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Saco Bay Hotel does not allow pets, with the exception of ADA service animals." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Pets are not allowed. Service animals are welcome." }
 			},
 			{
 				"@type": "Question",
 				"name": "What time is check-in and check-out at Saco Bay Hotel?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Standard check-in is at 3:00 PM and check-out is at 11:00 AM." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Check-in starts at 3 p.m. Check-out is at 11 a.m." }
 			},
 			{
 				"@type": "Question",
 				"name": "Is parking free at Saco Bay Hotel?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Yes. Parking is free and right on site, with no pass needed." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Yes. On-site parking is free during your stay." }
 			},
 			{
 				"@type": "Question",
 				"name": "Does Saco Bay Hotel offer Park and Fly?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Yes. Saco Bay Hotel offers Park & Fly. If you are flying out of Portland International Jetport (PWM), it is an easy place to stay the night before so you are not driving half-asleep to the airport." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Call the front desk to confirm extended parking and paid shuttle service before booking." }
 			},
 			{
 				"@type": "Question",
 				"name": "How far is Saco Bay Hotel from Old Orchard Beach?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Old Orchard Beach is about 3 miles away, a quick 7-minute drive from Saco Bay Hotel." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Saco Bay Hotel is in Saco, off I-95 Exit 35, a short drive from the Old Orchard Beach Pier." }
 			},
 			{
 				"@type": "Question",
@@ -236,7 +223,7 @@ const faqs = [
 			{
 				"@type": "Question",
 				"name": "Does Saco Bay Hotel have a pool?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Yes. Saco Bay Hotel has a seasonal outdoor pool available to all guests during the summer months." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Yes. The outdoor pool is seasonal and closed October 15 through May 15." }
 			}
 		]
 	})} />
@@ -389,7 +376,7 @@ const faqs = [
 		<div class="container">
 			<div class="section-heading">
 				<h2 class="navy-text">Amenities</h2>
-				<p>Breakfast, parking, the pool and the rest of what comes with a room.</p>
+				<p>Hot breakfast, free parking during your stay, and more ways to make yourself at home.</p>
 			</div>
 
 			<div class="amenities-editorial-grid">
@@ -415,7 +402,7 @@ const faqs = [
 								<div class="amenity-highlight">
 									<span class="sans-caps">Highlighted</span>
 									<h4>{group.highlight}</h4>
-									<p>Stay before your flight, leave your car here while you travel, and use our 24-hour shuttle ($30 one way per room) to get to PWM without the usual airport scramble.</p>
+									<p>Stay before your flight. Contact the front desk to confirm extended parking and airport shuttle availability and fees.</p>
 								</div>
 							)}
 							<ul>
