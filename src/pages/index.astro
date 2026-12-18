@@ -100,16 +100,12 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 					<div class="booking-card">
 						<div class="date-row">
 							<div class="date-box" id="checkin-trigger">
-								<span class="label">Check In</span>
-								<input type="date" id="checkin-date" class="hidden-input" />
-								<span class="day" id="checkin-day">--</span>
-								<span class="month" id="checkin-month">Select</span>
+								<label class="label" for="checkin-date">Check In</label>
+								<input type="date" id="checkin-date" class="booking-date-input" />
 							</div>
 							<div class="date-box" id="checkout-trigger">
-								<span class="label">Check Out</span>
-								<input type="date" id="checkout-date" class="hidden-input" />
-								<span class="day" id="checkout-day">--</span>
-								<span class="month" id="checkout-month">Select</span>
+								<label class="label" for="checkout-date">Check Out</label>
+								<input type="date" id="checkout-date" class="booking-date-input" />
 							</div>
 						</div>
 
@@ -187,32 +183,20 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 	if (checkinInput && checkoutInput) {
 		checkinInput.value = getLocalDateStr(today);
 		checkoutInput.value = getLocalDateStr(tomorrow);
-		updateDateDisplay();
 	}
 
-	function updateDateDisplay() {
-		const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-		if (checkinInput?.value) {
-			const d = new Date(`${checkinInput.value}T00:00:00`);
-			const checkinDay = document.getElementById('checkin-day');
-			const checkinMonth = document.getElementById('checkin-month');
-
-			if (checkinDay) checkinDay.textContent = d.getDate().toString();
-			if (checkinMonth) checkinMonth.textContent = months[d.getMonth()];
-		}
-
-		if (checkoutInput?.value) {
-			const d = new Date(`${checkoutInput.value}T00:00:00`);
-			const checkoutDay = document.getElementById('checkout-day');
-			const checkoutMonth = document.getElementById('checkout-month');
-
-			if (checkoutDay) checkoutDay.textContent = d.getDate().toString();
-			if (checkoutMonth) checkoutMonth.textContent = months[d.getMonth()];
-		}
-	}
-
-	[checkinInput, checkoutInput].forEach((el) => el?.addEventListener('change', updateDateDisplay));
+	[checkinInput, checkoutInput].forEach((input) => {
+		if (!input) return;
+		input.addEventListener('click', (event) => {
+			if (event.detail === 0 || typeof input.showPicker !== 'function') return;
+			try {
+				input.showPicker();
+				event.preventDefault();
+			} catch {
+				// Leave the visible native control usable when showPicker is unavailable.
+			}
+		});
+	});
 
 	mainBookBtn?.addEventListener('click', () => {
 		const checkin = checkinInput?.value ?? '';
@@ -232,8 +216,8 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 				</div>
 					<div class="experience-content">
 					<h2 class="experience-heading">Near Old Orchard Beach</h2>
-					<p>Find us on North Street in Saco, just off I-95 Exit 35 and a short drive from Old Orchard Beach, Ferry Beach and downtown Biddeford.</p>
-					<p>It works well for beach weekends, family trips and a few days on the coast. Parking is free and on site, and hot breakfast is included every morning.</p>
+					<p>Stay just off I-95 at Exit 35, a short drive from the Old Orchard Beach Pier, Ferry Beach State Park, and Funtown Splashtown USA.</p>
+					<p>Spend the day on the coast, then head back to Saco for a quiet night and hot breakfast in the morning.</p>
 					<a href="/book" class="btn-primary">Book a room</a>
 				</div>
 			</div>
@@ -450,7 +434,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 					<h2 class="amenity-heading">Breakfast, Parking &amp; an Airport Shuttle</h2>
 					<div class="amenities-feature-card">
 						<div class="amenities-summary-grid">
-							<p class="amenity-subtext">Hot breakfast every morning, free parking and free Wi-Fi, plus an airport shuttle for a fee.</p>
+							<p class="amenity-subtext">Enjoy hot breakfast every morning, free Wi-Fi, and free on-site parking during your stay. Portland International Jetport (PWM) is about a 15-minute drive away. Call the front desk to confirm shuttle availability and pricing.</p>
 							<div class="amenities-summary-side">
 								<ul class="amenity-highlight-list">
 									<li>Hot breakfast included daily</li>
@@ -504,7 +488,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 					</div>
 					<div class="location-text-content">
 						<h2 class="location-heading">352 North Street, Saco</h2>
-						<p>You will find us at 352 North Street in Saco, just a short drive from Old Orchard Beach, Camp Ellis, downtown Saco, and Biddeford. It is an easy spot to use as a base if you want the beach nearby but do not want to be stuck right in the middle of the summer crowd.</p>
+						<p>Our North Street location makes it easy to reach job sites and offices in Saco and Biddeford, the University of New England’s Biddeford campus, and MaineHealth Maine Medical Center Biddeford. Here for work? Guest rooms have a desk, mini-fridge, and microwave, and the hotel has a business center and meeting space.</p>
 
 						<div class="location-contact-minimal">
 							<p>352 North St, Saco, ME 04072</p>
@@ -669,12 +653,21 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		position: relative;
 	}
 
-	.hidden-input {
-		position: absolute;
-		inset: 0;
-		opacity: 0;
+	.booking-date-input {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		min-inline-size: 0;
+		min-height: 2.5rem;
+		padding: 0.35rem 0.25rem;
+		border: 0;
+		background: var(--white);
+		color: var(--text-main);
+		color-scheme: light;
+		font: inherit;
+		font-size: 0.95rem;
 		cursor: pointer;
-		z-index: 5;
 	}
 
 	.date-row {
@@ -710,20 +703,7 @@ const experienceHref = `${import.meta.env.BASE_URL}experience`;
 		color: var(--text-muted);
 	}
 
-	.date-box .day {
-		font-family: var(--font-serif);
-		font-size: 2.2rem;
-		display: block;
-		line-height: 1;
-		margin-bottom: 0.2rem;
-	}
 
-	.date-box .month {
-		font-size: var(--fs-xs);
-		color: var(--text-muted);
-	}
-
-	.booking-details-row {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0.5rem;
